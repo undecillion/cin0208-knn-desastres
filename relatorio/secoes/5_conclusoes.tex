@@ -1,0 +1,31 @@
+% Seção 5. Números: \val{} de gerado/numeros.tex; afirmações conferidas em gerado/premissas.txt.
+
+\paragraph{Síntese.} Avaliamos o kNN na configuração padrão sob \val{exp.n.config} combinações de pré-processamento, para prever se um desastre registrado no S2iD obtém reconhecimento federal. Na melhor delas, o kNN chega a AUC \val{melhor.auc} $\pm$ \val{melhor.auc.dp}, F1 \val{melhor.f1} e acurácia \val{melhor.acuracia}. Na pior, com o mesmo algoritmo e os mesmos dados, fica em AUC \val{pior.auc}. Para um evento que o modelo nunca viu, sem registros irmãos no treino, a estimativa é menor: AUC \val{rob.eventos.auc}. A principal descoberta do trabalho é que, para o kNN, o pré-processamento não é um detalhe. Ele define quem é vizinho de quem e, portanto, o próprio modelo.
+
+\paragraph{Retomando os objetivos.}
+\begin{enumerate}
+\item \textbf{O problema.} Formulamos o problema como classificação binária, só com informações disponíveis antes da decisão: o FIDE, a data e o local do desastre e o perfil do município no IBGE (de 2022, aplicado a todos os anos). A base final tem \val{funil.base.final} registros e \val{dados.n.atributos} atributos.
+\item \textbf{A grade.} As \val{exp.n.config} configurações foram avaliadas com as mesmas \val{exp.n.folds} partições estratificadas, sem vazamento: todo ajuste é feito no treino de cada \emph{fold}.
+\item \textbf{As etapas de maior efeito.} A escala vem em primeiro lugar, e o $\ln(1+x)$ seguido de Z-score vence o Z-score puro em todos os pares. Depois vêm a seleção de atributos, em que as árvores são a melhor opção e cortar para 25\% é demais, e a PCA, que em média tira um pouco de AUC. O tratamento de ausentes e a codificação quase não importam.
+\item \textbf{O que prevê o reconhecimento.} O dano declarado, lido junto com o tipo de desastre e o lugar: sem os danos, a AUC cai para \val{abl.semdanos.auc}, e nem os danos sozinhos nem tipologia, lugar e data sozinhos passam de \val{abl.sodanos.auc}. A região e o porte do município acrescentam pouco, porque a diferença entre as regiões é, em boa parte, uma diferença de tipologia.
+\end{enumerate}
+
+\paragraph{A configuração recomendada.} Para uso, recomendamos a melhor configuração sem PCA: imputação por \val{melhor.sempca.ausentes}, codificação \val{melhor.sempca.codificacao}, \val{melhor.sempca.escala} e seleção por \val{melhor.sempca.selecao}, com \val{melhor.sempca.dim} atributos originais. Ela fica em \val{melhor.sempca.posicao}.º lugar, com AUC \val{melhor.sempca.auc} $\pm$ \val{melhor.sempca.auc.dp}, dentro do ruído entre \emph{folds} da primeira. É tão robusta quanto ela: AUC \val{rob.sempca.grupos.auc} com municípios fora do treino, \val{rob.sempca.eventos.auc} com eventos fora do treino e \val{rob.sempca.temporal.auc} no teste temporal. Sem a PCA, cada previsão pode ser explicada pelos vizinhos nos atributos que o usuário conhece. O custo também é aceitável: \val{melhor.sempca.tpred}~s para prever um \emph{fold} de \val{melhor.n.teste} registros. Se o enunciado não fixasse $k = 5$, usaríamos $k$ em torno de \val{k.melhor.k} (AUC \val{k.melhor.auc} nos mesmos \emph{folds}).
+
+\paragraph{Limitações.} Quatro ressalvas limitam o alcance desses resultados.
+\begin{itemize}
+\item \textbf{O alvo.} O status \emph{Registro} mistura pedidos negados, não concluídos e não feitos. O modelo prevê ``reconhecido ou não'', e não ``aprovado ou negado''.
+\item \textbf{Os dados.} O FIDE é autodeclarado. Um zero não distingue ``nenhum dano'' de ``não informado'', e o preenchimento mudou com o tempo. De 2013 a \val{form.vazio.ano.fim}, a maioria dos formulários vazios foi reconhecida. Em \val{dados.dias.zero.anos}, a data de registro repete a do evento em \val{dados.dias.zero.pct} dos registros, e os dias até o registro marcam mais o período que a demora. Os dados do IBGE são de 2022 e foram aplicados a todos os anos.
+\item \textbf{Eventos e tempo.} A validação cruzada aleatória, exigida pelo enunciado, deixa registros do mesmo evento no treino e no teste. Ela mede o desempenho quando outros municípios atingidos pelo mesmo desastre já foram decididos. Com eventos inteiros fora do treino, a AUC é \val{rob.eventos.auc}; com treino até 2020 e teste a partir de 2021, \val{rob.temporal.auc}.
+\item \textbf{O método.} A melhor configuração e o melhor $k$ foram escolhidos nos mesmos \emph{folds} em que foram medidos, e o máximo de \val{exp.n.config} estimativas tende a ser otimista. O platô do topo, com \val{grade.plato.n} configurações a menos de um desvio-padrão da melhor, sugere que o viés é pequeno. Eventos únicos, como o afundamento do solo em Maceió, não têm vizinhos de verdade.
+\end{itemize}
+
+\paragraph{Desdobramentos.}
+\begin{itemize}
+\item Validação agrupada por evento e temporal como protocolo principal, com retreino periódico, e um identificador do evento, como a portaria, no lugar da aproximação por UF, tipologia e mês.
+\item As portarias de reconhecimento do S2iD, para separar pedidos negados de pedidos não feitos.
+\item As finanças municipais, como a receita corrente líquida, para medir o prejuízo em relação à capacidade do município.
+\item Aprender a métrica de distância, ou pesos por atributo, em vez de fixá-la pela escala.
+\end{itemize}
+
+O kNN não aprende uma regra: compara casos. O que ele reconhece depende de como os casos são descritos, e foi isso que este trabalho mediu.

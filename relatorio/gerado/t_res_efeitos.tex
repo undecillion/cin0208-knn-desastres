@@ -1,0 +1,21 @@
+\begin{tabular}{ll cc}
+\toprule
+Fator & Comparação & $\Delta$AUC média & Vence em \\
+\midrule
+Ausentes & mediana vs zero & \ensuremath{-}0{,}001 & 14\% de 160 (16 empates) \\
+Codificação & ordinal vs one-hot & 0{,}000 & 50\% de 160 \\
+Escala & Min-Max vs nenhuma & 0{,}063 & 100\% de 80 \\
+ & Z-score vs nenhuma & 0{,}064 & 100\% de 80 \\
+ & log + Z-score vs nenhuma & 0{,}076 & 100\% de 80 \\
+ & log + Z-score vs Z-score & 0{,}012 & 100\% de 80 \\
+ & Z-score vs Min-Max & 0{,}001 & 64\% de 80 \\
+Seleção & IM 50\% vs todos & \ensuremath{-}0{,}002 & 27\% de 64 \\
+ & IM 25\% vs todos & \ensuremath{-}0{,}020 & 0\% de 64 \\
+ & correlação vs todos & 0{,}000 & 41\% de 64 \\
+ & árvores vs todos & 0{,}001 & 64\% de 64 \\
+ & árvores vs IM 50\% & 0{,}002 & 84\% de 64 \\
+PCA & PCA 90\% vs sem PCA & \ensuremath{-}0{,}009 & 10\% de 80 \\
+ & PCA 95\% vs sem PCA & \ensuremath{-}0{,}005 & 15\% de 80 \\
+ & PCA 99\% vs sem PCA & \ensuremath{-}0{,}003 & 14\% de 80 \\
+\bottomrule
+\end{tabular}

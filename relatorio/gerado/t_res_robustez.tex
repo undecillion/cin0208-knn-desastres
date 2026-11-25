@@ -1,0 +1,17 @@
+\begin{tabular}{l ccc}
+\toprule
+Validação & AUC & F1 & Acurácia \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{A melhor (PCA 95\%)}} \\
+10 folds estratificados (grade) & 0{,}926 $\pm$ 0{,}005 & 0{,}894 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+10 folds agrupados por município & 0{,}923 $\pm$ 0{,}005 & 0{,}892 $\pm$ 0{,}006 & 0{,}873 $\pm$ 0{,}008 \\
+10 folds agrupados por evento & 0{,}891 $\pm$ 0{,}028 & 0{,}863 $\pm$ 0{,}026 & 0{,}841 $\pm$ 0{,}030 \\
+treino 2013--2020, teste 2021--2024 & 0{,}880 & 0{,}819 & 0{,}819 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{A recomendada (sem PCA)}} \\
+10 folds estratificados (grade) & 0{,}925 $\pm$ 0{,}005 & 0{,}893 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+10 folds agrupados por município & 0{,}923 $\pm$ 0{,}004 & 0{,}891 $\pm$ 0{,}006 & 0{,}872 $\pm$ 0{,}007 \\
+10 folds agrupados por evento & 0{,}891 $\pm$ 0{,}029 & 0{,}862 $\pm$ 0{,}027 & 0{,}839 $\pm$ 0{,}030 \\
+treino 2013--2020, teste 2021--2024 & 0{,}879 & 0{,}819 & 0{,}819 \\
+\bottomrule
+\end{tabular}

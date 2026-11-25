@@ -1,0 +1,76 @@
+% Seção 4.3. Números: \val{} de gerado/numeros.tex; afirmações conferidas em gerado/premissas.txt.
+
+\subsection{Análise dos resultados}\label{sec:analise}
+
+\paragraph{Por que a escala decide.} O kNN só conhece um desastre pela distância euclidiana, e a distância é dominada pelo atributo de maior variação (Seção~\ref{sec:knn}). Na nossa base, esses são os valores em reais. Os danos materiais têm mediana \val{eda.dm.mediana} (\val{eda.dm.zeros} dos registros são zero), percentil 99 de \val{eda.dm.p99} e máximo de \val{eda.dm.max} (Seção~\ref{sec:base}). Sem escala, um desastre é vizinho de outro quando os prejuízos em reais são parecidos, e a tipologia, a região, as pessoas afetadas e a data quase não pesam. Min-Max e Z-score põem os atributos em faixas comparáveis, mas preservam a forma da distribuição. Com assimetria de \val{eda.dm.assimetria}, quase todos os registros ficam espremidos perto de zero, e a distância entre eles é decidida por poucos valores extremos. O $\ln(1+x)$ transforma razões em diferenças: R\$~10~mil e R\$~100~mil ficam tão distantes quanto R\$~1~milhão e R\$~10~milhões. É essa escala relativa que torna dois desastres comparáveis, e por isso o logaritmo vence o Z-score puro em todos os \val{efeito.escala.logzscore.vs.zscore.n} pares.
+
+\paragraph{O que o reconhecimento acompanha.} A ablação (Tabela~\ref{tab:ablacao} e Figura~\ref{fig:ablacao}) repete a melhor configuração retirando grupos de atributos.
+\begin{itemize}
+\item \textbf{Sem os danos, a maior perda.} Sem os danos e prejuízos, o número de setores afetados e as razões per capita derivadas deles, a AUC cai de \val{abl.completa.auc} para \val{abl.semdanos.auc}, a maior perda entre as retiradas de um grupo. É também o maior grupo: sobram \val{abl.semdanos.n} dos \val{abl.completa.n} atributos.
+\item \textbf{Nenhum grupo basta sozinho.} Só os danos dão \val{abl.sodanos.auc}, e só tipologia, lugar e data (ano, mês e dias até o registro) dão \val{abl.sotipoelugar.auc}. O desempenho vem da combinação: um mesmo prejuízo tem outro significado numa estiagem no Nordeste e numa enxurrada no Sul.
+\item \textbf{Região e porte do município acrescentam pouco.} Sem os dados do IBGE (e as razões que dependem deles), a AUC vai a \val{abl.semibge.auc}; sem UF e região, a \val{abl.semgeografia.auc}; sem os dois, a \val{abl.semibgesemgeografia.auc}. Isso não contradiz a diferença bruta entre as regiões vista na Seção~\ref{sec:base}. Ela é, em boa parte, uma diferença de tipo de desastre. A estiagem e seca, reconhecida em \val{eda.taxa.estiagem} dos casos, responde por \val{eda.pct.seca.ne} dos registros do Nordeste; sem ela, a taxa de reconhecimento do Nordeste cai de \val{eda.taxa.ne} para \val{eda.taxa.semseca.ne}. O modelo já vê a tipologia e o dano, e a região pouco acrescenta a eles.
+\end{itemize}
+A resposta à pergunta da Seção~\ref{sec:introducao} é que o reconhecimento é mais bem previsto pelo \emph{dano declarado lido junto com o tipo de desastre e o lugar}: nenhum dos dois basta sozinho. Região e porte do município refinam a previsão, mas não a sustentam. São associações, e não causas: o modelo mostra o que acompanha a decisão nos dados, e não por que ela foi tomada.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Ablação na melhor configuração: AUC e F1 (média $\pm$ desvio-padrão em \val{exp.n.folds} \emph{folds}) sem cada grupo de atributos, e a diferença de AUC para a base completa, calculada antes do arredondamento. ``Danos e prejuízos'' inclui o número de setores afetados; ao retirar os danos ou o IBGE, saem também as razões derivadas deles. ``Data'' é o ano, o mês e os dias até o registro.}\label{tab:ablacao}
+\input{gerado/t_res_ablacao}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.85\linewidth]{f_res_ablacao.pdf}
+\caption{AUC média da melhor configuração com e sem cada grupo de atributos.}\label{fig:ablacao}
+\end{figure}
+
+\paragraph{Formulário preenchido não é tudo.} Um formulário sem nenhum dano ou prejuízo informado é, na maior parte da base, um sinal de ``só registro''. Nesses \val{form.vazio.n} registros (\val{form.vazio.pct} da base), só \val{form.vazio.taxa} foram reconhecidos, contra \val{form.preenchido.taxa} entre os preenchidos. A regra trivial ``preenchido, logo reconhecido'' tem AUC de apenas \val{form.regra.auc}. Dentro dos formulários preenchidos, onde essa pista não existe, o kNN chega a AUC \val{form.preenchido.auc}: ele faz mais do que verificar se o formulário foi preenchido. Dentro dos vazios, a AUC é \val{form.vazio.auc}, mas ali a pista é o período. De 2013 a \val{form.vazio.ano.fim}, \val{form.vazio.taxa.antes} dos formulários vazios foram reconhecidos; depois, só \val{form.vazio.taxa.depois}. Um reconhecimento sem nenhum dano informado sugere danos que não foram lançados na base, e o ano sozinho já separa os vazios com AUC \val{form.vazio.auc.ano}.
+
+\paragraph{Hiperparâmetros do kNN.} A grade usa $k = 5$, como pede o enunciado. Na melhor configuração, variamos $k$, o peso dos votos e a distância (Figura~\ref{fig:k}).
+\begin{itemize}
+\item \textbf{$k = 1$ é o pior caso:} AUC \val{k.auc.k1}. Um só vizinho reproduz o ruído do rótulo e dá um escore binário.
+\item \textbf{A AUC sobe até $k = \val{k.melhor.k}$}, com \val{k.melhor.auc}, e depois cai devagar. Com muitos vetores idênticos e rótulos ruidosos (registros parecidos com decisões diferentes), votar entre mais vizinhos estabiliza a estimativa de $\hat{p}$, que também ganha mais valores possíveis.
+\item \textbf{O peso pela distância praticamente não muda nada:} \val{k.dist.melhor.auc} no seu melhor $k$. A distância de Manhattan com $k = 5$ dá \val{k.manhattan.auc}, contra \val{k.auc.k5} da euclidiana.
+\end{itemize}
+Esse ganho de $k$ foi medido nos mesmos \emph{folds} usados para escolhê-lo e é, por isso, um pouco otimista. Uma avaliação sem viés exigiria validação cruzada aninhada.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.85\linewidth]{f_res_k.pdf}
+\caption{AUC média da melhor configuração em função de $k$, com votos uniformes e ponderados pela distância.}\label{fig:k}
+\end{figure}
+
+\paragraph{Robustez.} A Tabela~\ref{tab:robustez} repete a melhor configuração, e a recomendada na Seção~\ref{sec:conclusoes} (a melhor sem PCA), em três cenários mais exigentes que a grade.
+\begin{itemize}
+\item \textbf{Municípios inteiros fora do treino.} Com \emph{folds} agrupados por município, a AUC é \val{rob.grupos.auc} $\pm$ \val{rob.grupos.auc.dp}, quase igual à da grade. O modelo não depende de ter visto outros desastres do mesmo município.
+\item \textbf{Eventos inteiros fora do treino.} Um desastre costuma gerar registros em vários municípios, e \val{rob.eventos.pct.irmaos} dos registros têm ``irmãos'': outros registros com a mesma UF, a mesma tipologia, o mesmo ano e o mesmo mês. A decisão tende a ser a mesma, e \val{rob.eventos.concordancia} dos registros têm a decisão da maioria dos seus irmãos. Na grade, os irmãos caem dos dois lados da divisão, e o kNN os encontra, como no caso do Recife, adiante. Com \emph{folds} agrupados por evento (\val{rob.eventos.n} eventos), a AUC cai para \val{rob.eventos.auc} $\pm$ \val{rob.eventos.auc.dp}. Essa é a estimativa para um evento novo; a AUC da grade vale quando outros municípios atingidos pelo mesmo desastre já foram decididos. A aproximação do evento é imperfeita: divide uma estiagem longa em vários meses e junta eventos distintos do mesmo mês.
+\item \textbf{O tempo.} Treinando em 2013--2020 (\val{rob.temporal.n.treino} registros) e testando em 2021--2024 (\val{rob.temporal.n.teste}), a AUC cai para \val{rob.temporal.auc}, perto da obtida com eventos separados. No teste temporal, nenhum evento tem irmãos no treino, e essa é a maior parte da perda. O restante vem do que mudou com o tempo. A taxa de reconhecimento caiu de \val{rob.temporal.pos.treino} para \val{rob.temporal.pos.teste} (ver a série anual na Seção~\ref{sec:base}); a taxa sozinha não muda a AUC, que não depende da proporção das classes, mas indica que a decisão mudou. E os \val{rob.temporal.n.vazias} campos de dano ambiental só passam a ser preenchidos em \val{dados.da.ano.inicio}: no treino estão vazios, e a imputação os descarta. Um modelo para uso real teria de ser retreinado com os registros recentes.
+\end{itemize}
+A configuração recomendada se comporta como a melhor nos três cenários: \val{rob.sempca.grupos.auc} com municípios fora do treino, \val{rob.sempca.eventos.auc} com eventos fora do treino e \val{rob.sempca.temporal.auc} no teste temporal.
+
+\begin{table}[!htb]
+\centering\small
+\caption{A melhor configuração e a recomendada (a melhor sem PCA) na grade e nos três cenários de robustez.}\label{tab:robustez}
+\input{gerado/t_res_robustez}
+\end{table}
+
+\paragraph{Interpretabilidade: dois casos.} O kNN justifica cada previsão pelos vizinhos que a produziram. As Tabelas~\ref{tab:recife} e~\ref{tab:maceio} mostram os cinco vizinhos de dois registros, cada um previsto pelo modelo do \emph{fold} em que estava no teste.
+\begin{itemize}
+\item \textbf{\val{caso.recife.municipio}, \val{caso.recife.tipologia}, \val{caso.recife.ano}.} \val{caso.recife.mortos} mortos e \val{caso.recife.desabrigados} desabrigados ou desalojados. Os cinco vizinhos são registros de chuvas intensas do mesmo ano, todos reconhecidos, e \val{caso.recife.vizinhos.mesmo.mes.uf} deles vêm do mesmo mês e de municípios pernambucanos: são irmãos do mesmo evento, no sentido da análise de robustez. A previsão é $\hat{p} = \val{caso.recife.proba}$, e o registro foi \val{caso.recife.real}.
+\item \textbf{\val{caso.maiordano.municipio}, \val{caso.maiordano.tipologia}, \val{caso.maiordano.ano}.} É o afundamento do solo em bairros da cidade~\cite{sgb2019}, com o maior dano material da base: R\$~\val{caso.maiordano.danos.mi} milhões, ou R\$~\val{caso.maiordano.total.mi} milhões somados os prejuízos, como na Tabela~\ref{tab:maceio}. Ficou como \val{caso.maiordano.real}. O kNN prevê $\hat{p} = \val{caso.maiordano.proba}$ e acerta, mas os vizinhos mostram por quê. São inundações, enxurradas e chuvas de R\$~\val{caso.maiordano.vizinhos.total.min} a \val{caso.maiordano.vizinhos.total.max} milhões, \val{caso.maiordano.vizinhos.mesma.uf} delas em Alagoas, e \val{caso.maiordano.vizinhos.reconhecidos} foram reconhecidas: nenhum desastre da base se parece com esse. O acerto vem da vizinhança geográfica, e não de um caso semelhante. Esse é o limite do método: um evento único não tem vizinhos, e o kNN responde com a média de quem estiver mais perto.
+\end{itemize}
+A PCA prejudica essa leitura, porque as distâncias deixam de ser medidas nos atributos originais. A melhor configuração sem PCA, que usa os mesmos passos e as colunas originais selecionadas, chega a \val{melhor.sempca.auc} (\val{melhor.sempca.posicao}.º lugar).
+
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{Os cinco vizinhos do registro de \val{caso.recife.municipio}, de \val{caso.recife.ano}, na melhor configuração. ``Desab.'': desabrigados e desalojados; ``R\$ mi'': danos materiais e prejuízos, em milhões de reais de dez./2022; ``Rec.'': reconhecido.}\label{tab:recife}
+\input{gerado/t_res_vizinhos_recife}
+\end{table}
+
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{Os cinco vizinhos do registro de \val{caso.maiordano.municipio}, de \val{caso.maiordano.ano}, o de maior dano material da base.}\label{tab:maceio}
+\input{gerado/t_res_vizinhos_maiordano}
+\end{table}
+
+\paragraph{Custo computacional.} O treino do kNN só guarda a base. O custo está na predição, proporcional ao número de registros e de dimensões. Cada \emph{fold} prevê \val{melhor.n.teste} registros contra cerca de nove vezes mais no treino, e levou de \val{custo.tpred.min} a \val{custo.tpred.max}~s, conforme a configuração. O tempo acompanha a dimensão (correlação de \val{custo.corr.dim.tempo}), que vai de \val{custo.dim.min} a \val{custo.dim.max} colunas. A seleção e a PCA reduzem a dimensão quase sem perda de AUC, e a melhor configuração prevê um \emph{fold} em \val{melhor.tpred}~s, com \val{melhor.dim} colunas. O preço está na seleção, ajustada uma vez por \emph{fold}: a informação mútua leva cerca de \val{custo.mi}~s, as árvores \val{custo.arvores}~s, e o filtro de correlação, \val{custo.correlacao}~s. Numa base de dezenas de milhares de registros, esse custo é irrelevante. Com bases muito maiores, ou com consultas em tempo real, o kNN exigiria índices de vizinhança aproximada.

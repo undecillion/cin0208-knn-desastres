@@ -1,0 +1,27 @@
+\begin{tabular}{ll ccc}
+\toprule
+Fator & Nível & AUC média & Melhor AUC & Pior AUC \\
+\midrule
+Ausentes & zero & 0{,}890 & 0{,}926 & 0{,}813 \\
+ & mediana & 0{,}889 & 0{,}923 & 0{,}813 \\
+\addlinespace
+Codificação & one-hot & 0{,}889 & 0{,}923 & 0{,}820 \\
+ & ordinal & 0{,}889 & 0{,}926 & 0{,}813 \\
+\addlinespace
+Escala & nenhuma & 0{,}838 & 0{,}851 & 0{,}813 \\
+ & Min-Max & 0{,}901 & 0{,}911 & 0{,}868 \\
+ & Z-score & 0{,}903 & 0{,}912 & 0{,}881 \\
+ & log + Z-score & 0{,}914 & 0{,}926 & 0{,}889 \\
+\addlinespace
+Seleção & todos & 0{,}893 & 0{,}923 & 0{,}832 \\
+ & IM 50\% & 0{,}892 & 0{,}922 & 0{,}825 \\
+ & IM 25\% & 0{,}873 & 0{,}906 & 0{,}813 \\
+ & correlação & 0{,}893 & 0{,}922 & 0{,}834 \\
+ & árvores & 0{,}894 & 0{,}926 & 0{,}821 \\
+\addlinespace
+PCA & sem PCA & 0{,}893 & 0{,}925 & 0{,}842 \\
+ & PCA 90\% & 0{,}885 & 0{,}924 & 0{,}813 \\
+ & PCA 95\% & 0{,}888 & 0{,}926 & 0{,}816 \\
+ & PCA 99\% & 0{,}890 & 0{,}925 & 0{,}832 \\
+\bottomrule
+\end{tabular}

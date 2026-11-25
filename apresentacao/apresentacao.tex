@@ -1,0 +1,416 @@
+% Slides do projeto CIN0208 Ciência de Dados 2026.2.
+% Números, tabelas e figuras vêm de ../relatorio/gerado/, escrito por ../relatorio/gerar.py.
+% Nenhum resultado é digitado aqui: cada número é \val{chave}. Cada título de quadro afirma um achado.
+% Enquanto uma figura ou tabela não existe em gerado/, aparece uma caixa cinza com o nome do arquivo;
+% títulos em laranja (\prov) são provisórios. Compilar com: latexmk -pdf apresentacao.tex
+% Duração: 10 minutos (12 quadros, cerca de 45 s cada); os quadros de apoio ficam depois das conclusões.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[numbering=fraction,progressbar=frametitle,sectionpage=none]{metropolis}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{adjustbox}
+\usepackage{appendixnumberbeamer}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\graphicspath{{../relatorio/gerado/}}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamertemplate{itemize items}[circle]
+\setlength{\leftmargini}{1.2em}
+\newcommand{\code}[1]{\texttt{#1}}
+\input{../relatorio/gerado/numeros}
+
+% figura e tabela de gerado/; enquanto o arquivo não existe, uma caixa com o nome dele
+\newcommand{\falta}[2]{\fbox{\parbox[c][#2][c]{0.9\linewidth}{\centering\color{gray}\small a gerar: \texttt{\detokenize{#1}}}}}
+\newcommand{\fig}[2][width=\linewidth]{\IfFileExists{../relatorio/gerado/#2}{\includegraphics[#1]{#2}}{\falta{#2}{4cm}}}
+\newcommand{\tab}[1]{\IfFileExists{../relatorio/gerado/t_#1.tex}{\input{../relatorio/gerado/t_#1}}{\falta{t_#1.tex}{2.5cm}}}
+% tabela larga, reduzida para caber na largura dada
+\newcommand{\tabl}[2][\linewidth]{\IfFileExists{../relatorio/gerado/t_#2.tex}{\begin{adjustbox}{max width=#1, max totalheight=6.4cm}\input{../relatorio/gerado/t_#2}\end{adjustbox}}{\falta{t_#2.tex}{2.5cm}}}
+% título provisório, até existir o resultado
+\newcommand{\prov}[1]{{\color{mLightBrown}#1}}
+
+% caixas dos diagramas
+\tikzset{
+  etapa/.style={draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=2pt, align=center,
+    font=\scriptsize, minimum height=1.25cm, text width=1.75cm, inner sep=3pt},
+  fim/.style={etapa, draw=mLightBrown, fill=mLightBrown!12},
+  seta/.style={-{Stealth[length=2mm]}, thick, mDarkTeal}
+}
+
+\title{Este desastre vai obter reconhecimento federal?}
+\subtitle{kNN e pré-processamento no Atlas Digital de Desastres no Brasil}
+\author{Yano Rodrigues Vasconcelos}
+\institute{CIN0208 Ciência de Dados 2026.2 · Prof.ª Juscimara Avelino · CIn/UFPE}
+\date{3 de dezembro de 2026}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------- o problema
+
+% 1 min. Abrir com a escala do problema e a pergunta.
+\begin{frame}{Milhares de desastres por ano, e só parte deles é reconhecida pela União}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.32\textwidth}\centering
+{\LARGE\color{mDarkTeal}\val{eda.n.base}}\\[2pt]
+\small registros de desastre\\\val{eda.ano.ini}--\val{eda.ano.fim}
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+{\LARGE\color{mDarkTeal}\val{eda.pct.reconhecido}}\\[2pt]
+\small foram reconhecidos\\pela União
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+{\LARGE\color{mDarkTeal}\val{eda.prejuizo.total}}\\[2pt]
+\small em danos e prejuízos\\declarados
+\end{column}
+\end{columns}
+
+\vspace{2em}
+\begin{center}
+\large Dado o que o município declarou, \alert{o registro será reconhecido?}\\[4pt]
+\normalsize Classificação binária com o kNN.
+\end{center}
+\end{frame}
+
+% 1 min. O caminho do registro até o dinheiro.
+\begin{frame}{O reconhecimento federal é condição para o apoio da União}
+\centering
+\begin{tikzpicture}[node distance=0.32cm]
+\node[etapa] (d) {Desastre};
+\node[etapa, right=of d] (dec) {Decreto local\\SE ou ECP};
+\node[etapa, right=of dec] (fide) {FIDE no S2iD\\+ pedido};
+\node[etapa, right=of fide] (an) {Análise da\\Defesa Civil\\Nacional};
+\node[etapa, right=of an, text width=2.15cm] (port) {Portaria de\\reconhecimento};
+\node[fim, right=of port] (rec) {Recursos e\\FGTS};
+\foreach \a/\b in {d/dec, dec/fide, fide/an, an/port, port/rec} \draw[seta] (\a) -- (\b);
+\end{tikzpicture}
+
+\vspace{1.2em}
+\begin{itemize}
+\item \textbf{SE} (situação de emergência): a capacidade de resposta local fica comprometida em parte. \textbf{ECP} (estado de calamidade pública): o comprometimento é substancial. (Decreto 10.593/2020)
+\item O reconhecimento é condição para o apoio da União à resposta e à recuperação (Lei 12.340/2010) e para o saque do FGTS pelos atingidos.
+\item No Atlas, cada protocolo é \emph{Reconhecido} ou \emph{Registro}. \emph{Registro} junta pedido negado, não concluído e não feito.
+\end{itemize}
+\end{frame}
+
+% 1 min. A pergunta que atravessa a apresentação.
+\begin{frame}{A pergunta: o reconhecimento acompanha o dano, o município ou a região?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.31\textwidth}
+\textbf{O dano declarado}\\[2pt]
+\small mortos, desabrigados, casas destruídas, prejuízos em reais
+\end{column}
+\begin{column}{0.31\textwidth}
+\textbf{O município}\\[2pt]
+\small população, PIB per capita, densidade (IBGE)
+\end{column}
+\begin{column}{0.31\textwidth}
+\textbf{A região}\\[2pt]
+\small UF e grande região
+\end{column}
+\end{columns}
+
+\vspace{1.5em}
+\textbf{Objetivos}
+\begin{itemize}
+\item Avaliar o kNN padrão em \val{exp.n.config} combinações de pré-processamento, com validação cruzada estratificada em \val{exp.n.folds} partes.
+\item Descobrir quais etapas de pré-processamento mais mudam o desempenho, e por quê.
+\item Responder à pergunta por ablação: tirar os danos, a geografia ou os dados do IBGE e medir quanto o modelo perde.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- os dados
+
+% 1 min. Origem, recorte e o que ficou de fora.
+\begin{frame}{A base: \val{eda.n.base} registros FIDE de 2013 a 2024, unidos ao IBGE}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+\textbf{Atlas Digital de Desastres no Brasil}\\
+\small S2iD/MIDR, organizado pelo Ceped/UFSC.
+\begin{itemize}\small
+\item \val{eda.n.base} registros, \val{eda.n.atributos} atributos, \val{eda.n.municipios} municípios; junção com o IBGE em \val{eda.ibge.cobertura}.
+\item Só protocolos FIDE: entre os \val{eda.n.naof} de outra letra, \val{eda.n.naof.reconhecido} foi reconhecido. A letra vazava o alvo.
+\item Sem doenças infecciosas: a disciplina pediu para evitar dados de saúde.
+\item 2025 fica de fora: há decisões pendentes.
+\item Classes quase iguais (IR = \val{eda.ir}): sem balanceamento.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+{\footnotesize\tabl{eda_atributos}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 1 min. EDA: o padrão mais forte, e a primeira resposta parcial à pergunta.
+\begin{frame}{O Nordeste lidera por causa da estiagem: sem ela, cai para \val{eda.taxa.semseca.ne}}
+\centering
+\fig[width=\textwidth]{s_eda_taxa_tipo_regiao.pdf}
+
+\vspace{0.2em}
+\begin{flushleft}\small
+Estiagem e seca: \val{eda.pct.estiagem} da base e \val{eda.taxa.estiagem} reconhecidos. No Nordeste, \val{eda.pct.seca.ne} dos registros são estiagem; no Centro-Oeste, \val{eda.pct.seca.co}.
+\end{flushleft}
+\end{frame}
+
+% 1 min. EDA: por que a escala vai importar, e o zero ambíguo.
+\begin{frame}{Os danos têm cauda longa, e o zero também informa}
+\centering
+\fig[width=\textwidth]{s_eda_caudas.pdf}
+
+\vspace{0.2em}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{itemize}\small
+\item Prejuízo total: mediana \val{eda.pe.mediana}, máximo \val{eda.pe.max}.
+\item O maior dano material, \val{eda.dano.max} em \val{eda.dano.max.mun}, é um \emph{\val{eda.dano.max.status}}.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{itemize}\small
+\item Prejuízo zero: \val{eda.pe.zeros.rec} dos reconhecidos, \val{eda.pe.zeros.reg} dos não reconhecidos.
+\item Zero quer dizer ``nenhum'' ou ``não informado'': a fonte não distingue.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- o método
+
+% O protocolo e a grade. A fala abre com uma frase sobre por que o pré-processamento decide no kNN
+% (o quadro completo está no apoio).
+\begin{frame}{\val{exp.n.config} configurações, todas nos mesmos \val{exp.n.folds} \emph{folds}}
+\centering
+\begin{tikzpicture}[node distance=0.28cm]
+\node[etapa] (imp) {\textbf{Ausentes}\\zero\\mediana};
+\node[etapa, right=of imp] (cod) {\textbf{Codificação}\\one-hot\\ordinal};
+\node[etapa, right=of cod] (esc) {\textbf{Escala}\\nenhuma, Min-Max\\Z-score, log+Z};
+\node[etapa, right=of esc] (sel) {\textbf{Seleção}\\todas, IM 50\%\\IM 25\%, correl.\\ExtraTrees};
+\node[etapa, right=of sel] (pca) {\textbf{PCA}\\nenhuma\\90, 95, 99\%};
+\node[fim, right=of pca] (knn) {\textbf{kNN}\\$k = 5$};
+\foreach \a/\b in {imp/cod, cod/esc, esc/sel, sel/pca, pca/knn} \draw[seta] (\a) -- (\b);
+\end{tikzpicture}
+
+\vspace{0.4em}
+{\large $\val{exp.produto} = \val{exp.n.config}$}
+
+\vspace{0.4em}
+\begin{itemize}\small
+\item \code{StratifiedKFold}(\val{exp.n.folds}, embaralhado, semente \val{exp.semente}): as mesmas partições para todas, então as comparações são pareadas.
+\item Todo o pipeline é ajustado dentro de cada \emph{fold}: nada do teste vaza para o treino.
+\item Sem balanceamento (IR = \val{eda.ir}); no lugar dele, uma quarta escala, motivada pelas caudas longas: log+Z.
+\item Métricas por \emph{fold}: AUC, F1, acurácia, matriz de confusão e tempos.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- resultados
+
+% 1 min. O panorama.
+\begin{frame}{As \val{exp.n.config} configurações vão de \val{pior.auc} a \val{melhor.auc} de AUC}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.58\textwidth}
+\fig{s_res_panorama.pdf}
+\end{column}
+\begin{column}{0.40\textwidth}
+\begin{itemize}\small\setlength{\itemsep}{0.45em}
+\item \textbf{Melhor:} \val{melhor.ausentes}, \val{melhor.codificacao}, \val{melhor.escala}, \val{melhor.selecao}, \val{melhor.pca}. AUC~\val{melhor.auc}~$\pm$~\val{melhor.auc.dp}.
+\item \textbf{Mediana:} AUC \val{mediana.auc}.
+\item \textbf{Os dois degraus:} toda configuração com escala supera todas as sem escala; logo acima delas, quase só IM 25\%.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 1 min. Qual etapa pesa mais.
+\begin{frame}{A escala decide; codificação e ausentes quase não mudam a AUC}
+\centering
+\fig[width=0.74\textwidth]{s_res_fatores.pdf}
+
+\vspace{0.1em}
+\begin{flushleft}\small
+Comparações pareadas: log+Z contra nenhuma escala, \val{efeito.escala.logzscore.vs.nenhuma.dif} de AUC, vence em \val{efeito.escala.logzscore.vs.nenhuma.vence}; contra Z-score, \val{efeito.escala.logzscore.vs.zscore.dif} (\val{efeito.escala.logzscore.vs.zscore.vence}). Ordinal contra one-hot: \val{efeito.codificacao.ordinal.vs.onehot.dif}. IM 25\% contra todas: \val{efeito.selecao.mi25.vs.todos.dif}.
+\end{flushleft}
+\end{frame}
+
+% Como o kNN decide, num caso concreto, e o efeito dos registros do mesmo evento.
+\begin{frame}{Por dentro de duas decisões: o kNN pergunta aos cinco vizinhos}
+\small
+\textbf{Chuvas no Recife, maio de \val{caso.recife.ano}:} \val{caso.recife.mortos} mortos, \val{caso.recife.desabrigados} desabrigados e desalojados. \val{caso.recife.vizinhos.reconhecidos} de 5 vizinhos reconhecidos ($\hat{p} = \val{caso.recife.proba}$), e o registro foi \val{caso.recife.real}. \val{caso.recife.vizinhos.mesmo.mes.uf} vizinhos são do mesmo evento, em PE: com eventos inteiros fora do treino, a AUC cai para \alert{\val{rob.eventos.auc}}.
+
+\vspace{0.2em}
+\centering
+\tabl[0.84\textwidth]{res_vizinhos_recife}\\[1pt]
+{\scriptsize Desab.: desabrigados e desalojados. R\$ mi: danos e prejuízos, em milhões de reais. Rec.: reconhecido.}
+
+\vspace{0.1em}
+\begin{flushleft}
+\textbf{O maior dano da base, \val{caso.maiordano.municipio}, \val{caso.maiordano.ano}:} vizinhos muito menores, \val{caso.maiordano.vizinhos.reconhecidos} de 5 reconhecidos ($\hat{p} = \val{caso.maiordano.proba}$), e o real foi \val{caso.maiordano.real}. Um evento único não tem vizinhos de verdade: é o limite do kNN.
+\end{flushleft}
+\end{frame}
+
+% 1 min. A resposta à pergunta.
+\begin{frame}{O que prevê o reconhecimento é o dano declarado, junto com o tipo e o lugar}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\fig{s_res_ablacao.pdf}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{itemize}\small\setlength{\itemsep}{0.45em}
+\item \textbf{Sem danos e prejuízos:} AUC \val{abl.semdanos.auc} (\val{abl.semdanos.dif}).
+\item \textbf{Sem UF e região:} \val{abl.semgeografia.dif}. \textbf{Sem IBGE:} \val{abl.semibge.dif}.
+\item \textbf{Sem os dois:} \val{abl.semibgesemgeografia.dif}. Geografia e município carregam parte da mesma informação.
+\item Só tipo, lugar e data: \val{abl.sotipoelugar.auc}; só danos: \val{abl.sodanos.auc}. Nenhum dos dois basta; juntos chegam a \val{abl.completa.auc}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- fecho
+
+\begin{frame}{Conclusões}
+\begin{itemize}\setlength{\itemsep}{0.4em}
+\item \textbf{A resposta:} o que prevê o reconhecimento é o dano declarado, junto com o tipo e o lugar. Sem danos e prejuízos, a AUC cai para \val{abl.semdanos.auc}; sem região e município, para \val{abl.semibgesemgeografia.auc}. A região pesa sobretudo pelo tipo: \val{eda.pct.seca.ne} dos registros do Nordeste são estiagem.
+\item \textbf{A escala é a etapa que decide:} com log+Z, AUC \val{melhor.auc}; sem escala, nenhuma configuração passa de \val{fator.escala.nenhuma.max}.
+\item \textbf{A configuração recomendada:} a melhor sem PCA, \val{melhor.sempca.escala} e seleção por \val{melhor.sempca.selecao}, com \val{melhor.sempca.dim} atributos originais: AUC \val{melhor.sempca.auc} $\pm$ \val{melhor.sempca.auc.dp} (\val{melhor.sempca.posicao}.º lugar). Cada previsão se explica pelos vizinhos, e ela é tão robusta quanto a melhor (\val{rob.sempca.grupos.auc} com municípios novos).
+\item \textbf{Limites:} \emph{Registro} mistura negado, não concluído e não pedido; danos zerados são ambíguos; com eventos novos, AUC \val{rob.eventos.auc}; com anos novos, \val{rob.temporal.auc}.
+\end{itemize}
+
+\vspace{0.5em}
+\begin{center}
+\small O kNN conhece um desastre apenas pela sua distância aos outros:\\
+escolher o pré-processamento é escolher o que ele consegue reconhecer.
+\end{center}
+\end{frame}
+
+\appendix
+
+\begin{frame}{Apoio: a melhor configuração erra para o lado de reconhecer}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.36\textwidth}\centering
+\fig{s_res_confusao.pdf}
+\end{column}
+\begin{column}{0.33\textwidth}\centering
+\fig{s_res_roc.pdf}
+\end{column}
+\begin{column}{0.29\textwidth}
+\begin{itemize}\small\setlength{\itemsep}{0.4em}
+\item Sensibilidade \val{melhor.sens}, especificidade \val{melhor.espec}.
+\item Por \emph{fold} de \val{melhor.n.teste} registros: \val{melhor.fp} falsos positivos, \val{melhor.fn} falsos negativos.
+\item F1 \val{melhor.f1}, acurácia \val{melhor.acuracia}, em \val{melhor.dim} dimensões.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Apoio: com mais vizinhos o kNN melhora; com eventos novos, ele perde}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.44\textwidth}\centering
+\fig{s_res_k.pdf}
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{itemize}\small\setlength{\itemsep}{0.3em}
+\item \textbf{$k$:} de \val{k.auc.k1} com $k = 1$ a \val{k.auc.k5} com $k = 5$ e \val{k.melhor.auc} com $k = \val{k.melhor.k}$, medidos nos mesmos \emph{folds} (um pouco otimista).
+\item \textbf{Municípios novos:} \emph{folds} agrupados por município, AUC \val{rob.grupos.auc}.
+\item \textbf{Eventos novos:} \emph{folds} agrupados por evento (UF, tipologia, ano, mês), AUC \val{rob.eventos.auc}. \val{rob.eventos.pct.irmaos} dos registros têm irmãos do mesmo evento.
+\item \textbf{Anos novos:} treino 2013--2020, teste 2021--2024, AUC \val{rob.temporal.auc}. A maior parte da queda já aparece ao separar eventos.
+\item \textbf{Custo:} predição de \val{custo.tpred.min} a \val{custo.tpred.max}~s por \emph{fold}.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Apoio: as dez melhores e as cinco piores configurações}
+\centering
+\tabl[\textwidth]{res_top}
+
+\vspace{0.4em}
+\begin{adjustbox}{max width=\textwidth, max totalheight=2.2cm}\IfFileExists{../relatorio/gerado/t_res_piores.tex}{\input{../relatorio/gerado/t_res_piores}}{\falta{t_res_piores.tex}{1.5cm}}\end{adjustbox}
+\end{frame}
+
+\begin{frame}{Apoio: AUC média das \val{exp.n.config} configurações}
+\centering
+\fig[width=\textwidth,height=6.3cm,keepaspectratio]{s_res_todas.pdf}
+
+{\scriptsize Linhas: ausentes $\times$ codificação $\times$ escala. Colunas: seleção $\times$ PCA. A tabela completa está no apêndice do relatório.}
+\end{frame}
+
+\begin{frame}{Apoio: efeito pareado de cada nível}
+\centering
+\tabl[\textwidth]{res_efeitos}
+\end{frame}
+
+\begin{frame}{Apoio: sem dano declarado, o reconhecimento cai}
+\centering
+\fig[width=0.85\textwidth]{s_eda_zeros.pdf}
+
+{\small A queda aparece em todas as tipologias com ao menos 30 registros em cada grupo. Todos os danos e prejuízos zerados em \val{eda.pct.zeros} dos registros: \val{eda.pct.zeros.reconhecido} reconhecidos, contra \val{eda.pct.naozeros.reconhecido} nos demais. Mas o kNN aprende mais que ``o formulário foi preenchido'': essa regra sozinha dá AUC \val{form.regra.auc}, e dentro dos formulários preenchidos o kNN chega a \val{form.preenchido.auc}.}
+\end{frame}
+
+\begin{frame}{Apoio: no kNN, o pré-processamento decide quem é vizinho}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\[
+\hat{p}(x_q) = \frac{1}{k}\sum_{i \in N_k(x_q)} \mathbb{I}[y_i = 1],
+\qquad k = 5
+\]
+\[
+d(x, y) = \sqrt{\textstyle\sum_j (x_j - y_j)^2}
+\]
+\small Configuração padrão em todos os experimentos: $k = 5$, euclidiana, votos iguais.
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{itemize}\small\setlength{\itemsep}{0.4em}
+\item \textbf{Escala:} sem ela, os reais decidem sozinhos. Com cauda longa, o Min-Max espreme quase tudo perto de zero; $\ln(1+x)$ comprime a cauda.
+\item \textbf{Codificação:} na ordinal, AC fica a 1 de AL e a 20 de RO. No one-hot, toda UF fica a $\sqrt{2}$ das outras.
+\item \textbf{Dimensão:} cada atributo irrelevante soma ruído à distância. A seleção corta colunas; a PCA descarta direções.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Apoio: as fórmulas do pré-processamento}
+\small
+\[
+\text{Min-Max: } x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}
+\qquad
+\text{Z-score: } x' = \frac{x - \bar{x}}{s}
+\qquad
+\text{log: } x' = \ln(1 + x) \text{, depois Z-score}
+\]
+\[
+I(X; Y) = \sum_{y} \int p(x, y) \log \frac{p(x, y)}{p(x)\, p(y)}\, dx
+\qquad
+m = \min \Bigl\{ m' : \textstyle\sum_{j \le m'} \lambda_j \big/ \sum_{j} \lambda_j > \tau \Bigr\}
+\]
+\begin{itemize}
+\item A PCA com todas as componentes é uma rotação e não muda as distâncias: o kNN só sente as componentes descartadas.
+\item Com $k = 5$ e votos iguais, $\hat{p}$ só assume seis valores, e a ROC de cada \emph{fold} tem no máximo seis cortes.
+\item As colunas one-hot ficam em 0 e 1: padronizadas, uma categoria de frequência $f$ valeria $\sqrt{(1-f)/f}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Apoio: os atributos usados}
+\centering
+\tabl[\textwidth]{eda_dicionario}
+\end{frame}
+
+\begin{frame}{Apoio: totais repetem as partes, e as razões repetem os totais}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.52\textwidth}\centering
+\fig[height=6.2cm,width=\linewidth,keepaspectratio]{s_eda_redundancia.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{itemize}\small
+\item Cada total é a soma das partes em pelo menos \val{eda.soma.pepl} dos registros.
+\item Cobrade determina tipologia e grupo; tipologia determina grupo, com \val{eda.n.tipo.multigrupo} exceções.
+\item \val{eda.corr.spearman.n} pares com $|\rho| > 0{,}9$ (Spearman); só \val{eda.corr.pearson.n} pelo critério de Pearson, e \val{eda.corr.log.n} com o logaritmo.
+\item O filtro de correlação tira os totais \code{dh}, \code{dm} e \code{pe} nas escalas lineares; com o log, o total privado e três razões.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

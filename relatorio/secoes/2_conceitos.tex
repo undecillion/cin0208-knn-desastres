@@ -1,0 +1,71 @@
+% Seção 2. A seção e o rótulo sec:conceitos estão em relatorio.tex.
+% Termos e exemplos seguem as notas de aula da disciplina (Aulas 2, 3 e 5 a 8).
+
+\subsection{O algoritmo kNN}\label{sec:knn}
+
+O $k$-vizinhos mais próximos (kNN)~\cite{fix1951,cover1967} é um método de aprendizado baseado em instâncias~\cite{aha1991,mitchell1997}: o treino consiste apenas em guardar os exemplos, e nada é generalizado antes da consulta. Por isso é chamado de \emph{preguiçoso}, em oposição aos métodos \emph{ansiosos}, que ajustam um modelo compacto no treino~\cite{aula2}.
+
+\paragraph{Funcionamento.} Seja a base de treino $\{(x_i, y_i)\}_{i=1}^{n}$, com $x_i \in \mathbb{R}^d$ e $y_i \in \{0, 1\}$. Para classificar um ponto de consulta $x_q$, o kNN (i) mede a distância de $x_q$ a todos os exemplos guardados, (ii) seleciona o conjunto $N_k(x_q)$ dos $k$ mais próximos e (iii) responde com a classe mais votada entre eles:
+\[
+\hat{y}(x_q) = \arg\max_{c \in \{0,1\}} \sum_{i \in N_k(x_q)} w_i\, \mathbb{I}[y_i = c],
+\qquad
+\hat{p}(x_q) = \frac{\sum_{i \in N_k(x_q)} w_i\, \mathbb{I}[y_i = 1]}{\sum_{i \in N_k(x_q)} w_i},
+\]
+em que $\mathbb{I}[\cdot]$ vale 1 quando a condição é verdadeira e 0 caso contrário.
+Na versão padrão, todos os votos valem $w_i = 1$. A fração $\hat{p}(x_q)$ de vizinhos positivos é o escore que usamos para traçar a curva ROC e calcular a AUC. Com $k = 5$ e votos iguais, $\hat{p}$ só assume seis valores ($0;\ 0{,}2;\ \dots;\ 1$), e a curva ROC de cada \emph{fold} tem no máximo seis pontos de corte. Quando vários exemplos estão à mesma distância de $x_q$, a escolha dos $k$ vizinhos depende da ordem de desempate. Na nossa base isso é comum, porque muitos registros têm vetores idênticos; a Seção~\ref{sec:experimentos} descreve como tratamos a reprodutibilidade.
+
+\paragraph{Distância.} A distância padrão é a euclidiana, caso $p = 2$ da família de Minkowski,
+\[
+d_p(x, y) = \Bigl(\sum_{j=1}^{d} \lvert x_j - y_j \rvert^{p}\Bigr)^{1/p},
+\]
+que inclui a de Manhattan ($p = 1$). Como $d_2$ soma as diferenças de todos os atributos, o atributo de maior escala tende a dominar a distância e, com ela, a escolha dos vizinhos. No exemplo da aula, com peso em quilogramas e altura em metros, a altura praticamente não entra na distância~\cite{aula2}. Atributos categóricos também precisam de tratamento próprio, porque a diferença entre os códigos de duas categorias não tem significado (Seção~\ref{sec:prep}).
+
+\paragraph{Hiperparâmetros.} Os principais são o número de vizinhos $k$, a função de distância e o peso dos votos. Um $k$ pequeno acompanha o detalhe local e o ruído, e $k = 1$ memoriza o treino; um $k$ grande suaviza a fronteira e pode apagar a classe menos frequente. Com duas classes, um $k$ ímpar evita empates. No kNN ponderado, vizinhos mais próximos pesam mais: a aula usa $w_i = 1/d(x_q, x_i)^2$~\cite{aula2}, e o scikit-learn~\cite{pedregosa2011}, $w_i = 1/d(x_q, x_i)$. Seguindo o enunciado, todos os experimentos usam o \code{KNeighborsClassifier} na configuração padrão: $k = 5$, distância euclidiana e votos iguais. O efeito de $k$ é examinado à parte, na melhor configuração.
+
+\paragraph{Custo.} O treino só armazena a base (o scikit-learn pode montar um índice em árvore), mas cada consulta calcula, na busca exaustiva, $n$ distâncias em $d$ dimensões, ao custo de $O(nd)$. O custo está na predição, e a base inteira fica em memória.
+
+\paragraph{Maldição da dimensionalidade.} Em muitas dimensões, a vizinhança deixa de ser local. Para capturar 1\% de pontos uniformes em um hipercubo de dimensão 10, é preciso cobrir $0{,}01^{1/10} \approx 63\%$ da amplitude de cada eixo~\cite{hastie2009}. Além disso, para uma classe ampla de distribuições, a razão entre a distância ao vizinho mais distante e a distância ao mais próximo tende a 1 quando $d$ cresce~\cite{beyer1999}: todos os pontos ficam quase à mesma distância. Cada atributo irrelevante acrescenta à soma de $d_2$ um termo que só traz ruído. Seleção de atributos e PCA atacam esse problema~\cite{aula7}.
+
+\paragraph{Aplicações.} Além de classificação e regressão, a ideia de vizinhança aparece em sistemas de recomendação, na imputação de valores ausentes (\code{KNNImputer}) e na detecção de \emph{outliers} pelo LOF~\cite{aula5}. O kNN é fácil de explicar, porque cada decisão pode ser justificada pelos vizinhos que a produziram, e serve de referência para métodos mais complexos.
+
+\subsection{Técnicas de pré-processamento}\label{sec:prep}
+
+Toda etapa que aprende algo dos dados, como uma mediana, a média e o desvio de um atributo, o ranking de atributos ou as componentes da PCA, deve ser ajustada só no treino e aplicada ao teste. Ajustá-la na base inteira antes de dividir é vazamento de dados (\emph{data leakage}), e a métrica sai otimista~\cite{aula3,aula5}. Em validação cruzada, o \code{Pipeline} do scikit-learn reajusta todas as etapas dentro de cada \emph{fold}. A Seção~\ref{sec:experimentos} descreve o fluxo adotado.
+
+\paragraph{Valores ausentes.} O tratamento depende do mecanismo da ausência~\cite{rubin1976,aula5}. Ela é MCAR (\emph{missing completely at random}, totalmente aleatória) quando não depende de nada, MAR (\emph{missing at random}, aleatória dado o observado) quando depende de outra variável observada e MNAR (\emph{missing not at random}, não aleatória) quando depende do próprio valor que falta. A remoção de linhas só é neutra sob MCAR. A imputação pela mediana é robusta a caudas longas, e a pela moda serve a atributos categóricos; métodos como o \code{KNNImputer} usam a estrutura dos dados, mas toda imputação inventa um valor~\cite{garcia2015}. Na nossa base, a ausência aparece de duas formas (Seção~\ref{sec:base}). Alguns campos do FIDE ficam vazios: os danos ambientais, na grande maioria dos registros, o número de setores afetados e umas poucas datas. Remover as linhas incompletas eliminaria \val{eda.pct.incompletas} da base, e por isso testamos duas imputações: por zero, que lê o campo vazio como ``nenhum'', e pela mediana. Já os danos humanos, os danos materiais e os prejuízos nunca estão vazios: um zero pode significar ``nenhum dano'' ou ``dano não informado'', e não há como separar os dois casos.
+
+\paragraph{Codificação de atributos categóricos.} Um atributo é \emph{nominal} quando suas categorias não têm ordem, como a UF ou a tipologia do desastre, e \emph{ordinal} quando têm~\cite{aula6,zheng2018}. A codificação ordinal (\emph{label encoding}) troca cada categoria por um inteiro. Em um atributo nominal, isso cria uma ordem falsa: com as siglas das UFs em ordem alfabética, o padrão do scikit-learn, o Acre fica a uma unidade de Alagoas e a vinte de Rondônia, seu vizinho. A codificação \emph{one-hot} cria uma coluna binária por categoria, e duas categorias diferentes ficam sempre à mesma distância euclidiana, $\sqrt{2}$, ao custo de uma coluna por categoria. As colunas binárias não devem ser padronizadas: uma categoria de frequência $f$ passaria a valer $\sqrt{(1-f)/f}$ quando presente, e as categorias raras ganhariam peso na distância. Na nossa grade, elas ficam em 0 e 1, e a escala se aplica apenas aos atributos numéricos e aos códigos ordinais.
+
+\paragraph{Normalização e padronização.} Para que nenhum atributo domine a distância, colocam-se todos em escalas comparáveis~\cite{aula6}:
+\[
+\text{Min-Max: } x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}},
+\quad
+\text{Z-score: } x' = \frac{x - \bar{x}}{s},
+\quad
+\text{log: } x' = \ln(1 + x) \text{ e depois Z-score.}
+\]
+O Min-Max leva os valores ao intervalo $[0, 1]$, mas é definido por dois pontos: um único valor extremo comprime todos os outros perto de zero. O Z-score dá média 0 e desvio 1, mas a média e o desvio também são puxados pela cauda. Danos e prejuízos em reais têm caudas muito longas e muitos zeros (Seção~\ref{sec:base}). Nesse caso, $\ln(1+x)$ comprime a cauda, transforma diferenças multiplicativas em aditivas e continua definido em zero. Um estudo com 82 bases e 20 classificadores, o kNN entre eles, mostrou que nenhuma técnica de escala vence sempre e que o efeito da escolha depende do classificador~\cite{amorim2023}. Por isso, a escala entra na grade como um fator.
+
+\paragraph{Seleção de atributos.} Selecionar é manter um subconjunto das colunas originais, descartando as irrelevantes e as redundantes~\cite{guyon2003,aula7}. Os métodos \emph{filter} pontuam cada atributo com uma estatística, sem treinar modelo. Os \emph{wrapper} avaliam subconjuntos pelo desempenho do próprio modelo, o que exige uma validação cruzada para cada candidato. Os \emph{embedded} selecionam durante o próprio treino do modelo, como as árvores de decisão, que escolhem atributos ao dividir. Usamos dois filtros e uma seleção pela importância aprendida por outro modelo:
+\begin{itemize}
+\item \textbf{Informação mútua} (IM) entre o atributo $X$ e a classe $Y$,
+\[
+I(X; Y) = \sum_{y} \int p(x, y) \log \frac{p(x, y)}{p(x)\, p(y)}\, dx,
+\]
+que é zero apenas quando $X$ e $Y$ são independentes e capta relações não lineares. Para atributos contínuos, o scikit-learn a estima a partir das distâncias aos vizinhos mais próximos~\cite{kraskov2004,ross2014}. Mantemos os 50\% ou os 25\% de maior pontuação.
+\item \textbf{Correlação entre atributos}, um filtro de redundância que não olha o alvo. Percorrendo as colunas em ordem, mantém cada uma, a menos que seu $\lvert r \rvert$ de Pearson com uma coluna já mantida passe de 0,9. As partes vêm antes dos totais, e os totais antes das razões derivadas; por isso, quando duas colunas se repetem, sai o total ou a razão.
+\item \textbf{Importância em árvores extremamente aleatórias} (\emph{ExtraTrees})~\cite{geurts2006}: a redução média de impureza que cada atributo produz nas divisões das árvores. Mantemos a metade mais importante. A seleção é embutida nas árvores, mas não no kNN: para ele, funciona como um filtro guiado pela importância de outro modelo. Duas colunas correlacionadas dividem a importância entre si, e ambas podem parecer fracas~\cite{aula7}.
+\end{itemize}
+Os filtros univariados não enxergam interações: dois atributos que só separam as classes juntos podem ser descartados um a um~\cite{aula7}.
+
+\paragraph{Redução de dimensionalidade: PCA.} Em vez de escolher colunas, a PCA constrói novas colunas, combinações lineares das originais, ortogonais entre si e ordenadas pela variância que explicam~\cite{jolliffe2016,aula7}. Com $X_c$ a matriz de dados centrada, as componentes são os autovetores da matriz de covariância,
+\[
+C = \frac{1}{n-1} X_c^{\top} X_c, \qquad C\, v_j = \lambda_j v_j, \qquad \lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d,
+\]
+e mantemos o menor número $m$ de componentes cuja variância acumulada passa da meta $\tau \in \{90\%, 95\%, 99\%\}$:
+\[
+m = \min \Bigl\{ m' : \textstyle\sum_{j=1}^{m'} \lambda_j \big/ \sum_{j=1}^{d} \lambda_j > \tau \Bigr\}.
+\]
+Como a projeção em todas as componentes é só uma rotação, ela não muda as distâncias euclidianas. O kNN só percebe a PCA pelas componentes descartadas, as de menor variância. A PCA tem três limites relevantes aqui. É linear. Não conhece o alvo, e a direção de maior variância pode não separar as classes. E depende da escala: sem normalização, os valores em reais, com variâncias muito maiores que as das contagens, dominam as primeiras componentes.
+
+\paragraph{Balanceamento.} Uma base é desbalanceada quando a razão $\mathrm{IR} = n_{\text{maj}} / n_{\text{min}}$ entre as classes é alta~\cite{aula8,he2009}. No kNN, os vizinhos da classe majoritária tendem a vencer a votação mesmo no território da minoritária. As estratégias usuais reamostram apenas o treino: \emph{undersampling} da maioria, \emph{oversampling} da minoria ou criação de exemplos sintéticos pelo SMOTE~\cite{chawla2002}. Na nossa base as duas classes têm tamanhos próximos (Seção~\ref{sec:base}). O enunciado pede balanceamento apenas quando há desbalanceamento, e por isso ele não entra na grade.

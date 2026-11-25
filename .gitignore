@@ -1,0 +1,34 @@
+# ambiente e cache do Python
+.venv/
+__pycache__/
+*.pyc
+
+# ZIP da entrega no SIGAA (montado por src/entregar.py)
+entrega/
+
+# logs locais de execução (caminhos da máquina); os resultados ficam nos .csv e .json
+resultados/*.log
+resultados/**/*.log
+
+# auxiliares do LaTeX (os PDFs ficam no repositório)
+relatorio/*.aux
+relatorio/*.bbl
+relatorio/*.bcf
+relatorio/*.blg
+relatorio/*.fdb_latexmk
+relatorio/*.fls
+relatorio/*.log
+relatorio/*.out
+relatorio/*.run.xml
+relatorio/*.toc
+relatorio/*.synctex.gz
+apresentacao/*.aux
+apresentacao/*.fdb_latexmk
+apresentacao/*.fls
+apresentacao/*.log
+apresentacao/*.nav
+apresentacao/*.out
+apresentacao/*.snm
+apresentacao/*.toc
+apresentacao/*.vrb
+apresentacao/*.synctex.gz

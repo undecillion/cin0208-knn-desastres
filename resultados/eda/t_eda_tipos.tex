@@ -1,0 +1,18 @@
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
+\toprule
+Grupo & N & Tipo & Atributos \\
+\midrule
+Categóricos & 4 & nominal (27, 5, 15 e 4 categorias) & UF, grande região, tipologia, grupo do desastre \\
+Tempo & 3 & discreto: ano, mês (1 a 12) e contagem de dias & ano e mês do evento, dias até o registro \\
+Extensão & 1 & contagem & número de setores censitários afetados \\
+Danos humanos & 9 & contagem de pessoas & mortos, feridos, enfermos, desabrigados, desalojados, desaparecidos, afetados por seca, outros afetados, total \\
+Danos materiais & 19 & contagem de edificações (12) e valor em R\$, contínuo (7) & habitações, saúde, ensino, serviços, uso comunitário, infraestrutura: danificadas, destruídas e valor (R\$); total \\
+Danos ambientais & 5 & discreto: faixa de \% atingido (4 a 6 valores) & contaminação da água, do ar e do solo, exaurimento hídrico, incêndio em áreas protegidas (\% da população ou da área) \\
+Prejuízos públicos & 12 & contínuo, em R\$ & assistência médica, água, esgoto, lixo, pragas, energia, telecomunicações, transportes, combustíveis, segurança, ensino; total (R\$) \\
+Prejuízos privados & 7 & contínuo, em R\$ & agricultura, pecuária, indústria, comércio, serviços; total privado e total geral (R\$) \\
+IBGE (município) & 4 & contagem (população) e contínuo & população, área, densidade, PIB per capita (Censo e PIB 2022) \\
+Derivados & 4 & contínuo (razão) & prejuízo per capita, danos materiais per capita, afetados por mil habitantes, prejuízo sobre o PIB \\
+\midrule
+Alvo & 1 & binário & \texttt{reconhecido}: 1 = reconhecimento federal, 0 = só registro \\
+\bottomrule
+\end{tabular}

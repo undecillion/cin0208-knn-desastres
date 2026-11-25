@@ -1,0 +1,90 @@
+% Relatório do projeto CIN0208 Ciência de Dados 2026.2.
+% Os números, as tabelas e as figuras vêm de gerado/, escrito por gerar.py a partir dos resultados dos
+% scripts em src/. Nenhum resultado é digitado aqui: no texto, cada número é \val{chave}.
+% Cada arquivo de secoes/ traz as suas próprias subseções; este arquivo traz só as seções.
+% Compilar com: latexmk -pdf relatorio.tex   (bibliografia com biblatex + biber)
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,giveninits=true,url=true,doi=true]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Projeto CIN0208 2026.2 - kNN e o reconhecimento federal de desastres no Brasil},
+  pdfauthor={Yano Rodrigues Vasconcelos}}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\graphicspath{{gerado/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\input{gerado/numeros}
+
+\begin{document}
+
+\begin{center}
+{\large Universidade Federal de Pernambuco · Centro de Informática}\\[2pt]
+CIN0208 · Ciência de Dados 2026.2 · Prof.ª Juscimara Avelino\\[16pt]
+{\LARGE\bfseries Este desastre vai obter reconhecimento federal?}\\[5pt]
+{\Large kNN e pré-processamento no Atlas Digital de Desastres no Brasil}\\[14pt]
+{\large Yano Rodrigues Vasconcelos}\\[4pt]
+Código e dados: \url{https://github.com/undecillion/cin0208-knn-desastres}\\[4pt]
+2 de dezembro de 2026
+\end{center}
+\vspace{4pt}
+
+\section{Introdução}\label{sec:introducao}
+\input{secoes/1_introducao}
+
+\section{Conceitos básicos}\label{sec:conceitos}
+\input{secoes/2_conceitos}
+
+\section{Experimentos}\label{sec:experimentos}
+\input{secoes/31_base}
+\input{secoes/32_protocolo}
+
+\section{Resultados e discussões}\label{sec:resultados}
+\input{secoes/41_desempenho}
+\input{secoes/42_efeito}
+\input{secoes/43_analise}
+
+\section{Conclusões}\label{sec:conclusoes}
+\input{secoes/5_conclusoes}
+
+\printbibliography[heading=bibnumbered,title={Referências}]
+
+\appendix
+\section{Todas as configurações}\label{ap:todas}
+\setlength{\LTcapwidth}{\textwidth}
+{\scriptsize\input{gerado/t_res_todas}}
+
+\clearpage
+\section{Tipos de variáveis}\label{ap:tipos}
+A Tabela~\ref{tab:tipos} descreve os \val{eda.n.atributos} atributos por grupo e o alvo, com o tipo de cada grupo conferido nos dados. Os atributos numéricos passam pela imputação e pela escala; os categóricos, pela codificação \emph{one-hot} ou ordinal, e os códigos ordinais também pela escala (Seções~\ref{sec:prep} e~\ref{sec:protocolo}).
+
+\begin{table}[H]
+\centering\small
+\caption{Atributos por grupo: quantos são, o tipo e o conteúdo. ``Contínuo'' inclui valores em reais e razões; ``contagem'' são inteiros não negativos.}\label{tab:tipos}
+\input{gerado/t_eda_tipos}
+\end{table}
+
+\end{document}

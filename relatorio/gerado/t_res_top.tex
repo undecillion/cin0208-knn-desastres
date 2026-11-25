@@ -1,0 +1,17 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r lllll r ccc@{}}
+\toprule
+\# & Ausentes & Codif. & Escala & Seleção & PCA & Dim. & AUC & F1 & Acurácia \\
+\midrule
+1 & zero & ordinal & log + Z-score & árvores & PCA 95\% & 21 & 0{,}926 $\pm$ 0{,}005 & 0{,}894 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+2 & zero & ordinal & log + Z-score & árvores & PCA 99\% & 27 & 0{,}925 $\pm$ 0{,}005 & 0{,}894 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+3 & zero & ordinal & log + Z-score & árvores & sem PCA & 34 & 0{,}925 $\pm$ 0{,}005 & 0{,}893 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+4 & zero & ordinal & log + Z-score & árvores & PCA 90\% & 17 & 0{,}924 $\pm$ 0{,}005 & 0{,}892 $\pm$ 0{,}005 & 0{,}873 $\pm$ 0{,}006 \\
+5 & zero & one-hot & log + Z-score & árvores & sem PCA & 58 & 0{,}923 $\pm$ 0{,}004 & 0{,}889 $\pm$ 0{,}003 & 0{,}870 $\pm$ 0{,}004 \\
+6 & mediana & ordinal & log + Z-score & árvores & PCA 95\% & 21 & 0{,}923 $\pm$ 0{,}006 & 0{,}893 $\pm$ 0{,}005 & 0{,}874 $\pm$ 0{,}006 \\
+7 & mediana & ordinal & log + Z-score & árvores & sem PCA & 34 & 0{,}923 $\pm$ 0{,}005 & 0{,}891 $\pm$ 0{,}006 & 0{,}872 $\pm$ 0{,}007 \\
+8 & zero & one-hot & log + Z-score & todos & sem PCA & 115 & 0{,}923 $\pm$ 0{,}004 & 0{,}888 $\pm$ 0{,}004 & 0{,}869 $\pm$ 0{,}005 \\
+9 & mediana & ordinal & log + Z-score & árvores & PCA 99\% & 27 & 0{,}923 $\pm$ 0{,}005 & 0{,}892 $\pm$ 0{,}005 & 0{,}873 $\pm$ 0{,}006 \\
+10 & zero & one-hot & log + Z-score & árvores & PCA 99\% & 41 & 0{,}923 $\pm$ 0{,}004 & 0{,}888 $\pm$ 0{,}003 & 0{,}869 $\pm$ 0{,}004 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,30 @@
+% Seção 1. A seção e o rótulo sec:introducao estão em relatorio.tex.
+% Números: \val{eda.*} vêm de src/eda.py; os demais, de relatorio/gerar.py.
+
+Todos os anos, municípios brasileiros enfrentam estiagens e secas, chuvas intensas, enxurradas, inundações, deslizamentos e outros desastres. Desde 2013, cada ocorrência é registrada pelo município no Sistema Integrado de Informações sobre Desastres (S2iD), por meio do Formulário de Informações do Desastre (FIDE)~\cite{in01_2012,port526_2012}. O FIDE reúne a tipologia do evento segundo a Classificação e Codificação Brasileira de Desastres (Cobrade), os danos humanos, materiais e ambientais e os prejuízos econômicos públicos e privados. O \emph{Atlas Digital de Desastres no Brasil}, mantido pelo Ministério da Integração e do Desenvolvimento Regional e organizado pelo Ceped/UFSC, consolida esses registros em uma base pública~\cite{atlas_digital,atlas_manual}. Entre 2013 e 2024, a parte da base que usamos reúne \val{eda.n.base} registros de \val{eda.n.municipios} municípios, com ao menos \val{eda.prejuizo.total} em danos materiais e prejuízos declarados.
+
+\paragraph{O reconhecimento federal.} Quando um desastre compromete a capacidade de resposta do poder público local, o prefeito ou o governador pode declarar situação de emergência (SE), se o comprometimento for parcial, ou estado de calamidade pública (ECP), se for substancial~\cite{dec10593}. Para contar com o apoio da União, o ente pede o reconhecimento federal pelo S2iD. A Secretaria Nacional de Proteção e Defesa Civil analisa o pedido com base no FIDE e nos documentos que o acompanham e, se o aceita, publica o reconhecimento em portaria~\cite{port260_2022}. O reconhecimento é condição para o apoio complementar da União previsto na Lei nº 12.340/2010, com recursos para ações de resposta e de recuperação~\cite{lei12340}, e para outros mecanismos, como a movimentação da conta do FGTS pelos moradores das áreas atingidas~\cite{dec5113}.
+
+Nem todo registro termina em reconhecimento. No Atlas, o status de cada protocolo tem dois valores, \emph{Reconhecido} e \emph{Registro}. O segundo reúne, sem distingui-los, pedidos negados, pedidos não concluídos e desastres que o ente apenas registrou. Por isso, o alvo deste trabalho é ``o registro obteve reconhecimento federal'', e não ``o pedido foi aprovado''. Usamos só os protocolos FIDE de 2013 a 2024: os documentos anteriores ao FIDE são quase todos \emph{Registro}, e 2025 ainda tem decisões pendentes (Seção~\ref{sec:base}). Na base usada, \val{eda.pct.reconhecido} dos registros foram reconhecidos.
+
+\paragraph{Por que prever.} Um modelo que estima o reconhecimento a partir do que o próprio formulário declara serve a dois públicos. Para a defesa civil municipal, indica se um registro se parece com os que costumam ser reconhecidos. Para quem estuda a política, mede o quanto a decisão é explicada pelas informações declaradas, e por quais delas. A pergunta que atravessa o trabalho é: \textbf{o reconhecimento acompanha o dano informado, o porte e a riqueza do município, ou a região onde o desastre ocorreu?} O modelo não substitui a análise técnica da Defesa Civil Nacional, que dispõe de documentos fora da base.
+
+\needspace{6\baselineskip}
+\paragraph{Objetivos.} O trabalho tem quatro objetivos:
+\begin{enumerate}
+\item Formular o problema como classificação binária com o kNN, usando atributos conhecidos antes da decisão (a tipologia, o local e a data do desastre e os danos e prejuízos declarados no FIDE) e o perfil do município no IBGE, de 2022, aplicado a todos os anos.
+\item Avaliar \val{exp.n.config} combinações de pré-processamento (tratamento de ausentes, codificação, escala, seleção de atributos e PCA) com o kNN na configuração padrão, por validação cruzada estratificada em 10 partes, com AUC, F1, acurácia e matriz de confusão.
+\item Identificar as etapas de pré-processamento de maior efeito e relacioná-las às características dos dados.
+\item Medir, por ablação, quanto o desempenho depende dos danos declarados, da geografia e dos dados municipais, para responder à pergunta acima.
+\end{enumerate}
+
+Como o kNN conhece um desastre apenas pela sua distância aos outros, cada escolha de pré-processamento muda o que o modelo consegue reconhecer; é essa variação que os experimentos medem.
+
+Três resultados resumem o trabalho:
+\begin{itemize}
+\item O que prevê o reconhecimento é o dano declarado, lido junto com o tipo e o lugar do desastre; é uma associação, e não uma causa. Sem os danos e prejuízos, a AUC da melhor configuração cai de \val{abl.completa.auc} para \val{abl.semdanos.auc}; sem a região e os dados do município, só para \val{abl.semibgesemgeografia.auc}.
+\item Para o kNN, a escala é a etapa decisiva: toda configuração com escala supera todas as sem escala, e $\ln(1+x)$ seguido de Z-score vence o Z-score puro em \val{efeito.escala.logzscore.vs.zscore.vence} dos pares.
+\item A melhor configuração chega a AUC \val{melhor.auc} $\pm$ \val{melhor.auc.dp} e se mantém com municípios fora do treino (\val{rob.grupos.auc}). Ela cai para \val{rob.eventos.auc} com eventos inteiros fora do treino, e para \val{rob.temporal.auc} quando testada em anos posteriores aos do treino. A AUC da validação cruzada vale, portanto, quando outros municípios atingidos pelo mesmo desastre já foram decididos.
+\end{itemize}
+
+A Seção~\ref{sec:conceitos} apresenta o kNN e as técnicas de pré-processamento. A Seção~\ref{sec:experimentos} descreve a base, a análise exploratória e o protocolo experimental. A Seção~\ref{sec:resultados} traz os resultados, e a Seção~\ref{sec:conclusoes}, as conclusões.

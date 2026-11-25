@@ -1,0 +1,16 @@
+[project]
+name = "projeto-cin0208"
+version = "0.1.0"
+description = "CIN0208 Ciência de Dados 2026.2: kNN e reconhecimento federal de desastres (Atlas Digital + IBGE)"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "pandas>=3.0.6",
+    "pyarrow>=20",
+    "scikit-learn>=1.9.1",
+    "seaborn>=0.13.2",
+]
+
+[tool.uv]
+package = false

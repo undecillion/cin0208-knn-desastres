@@ -1,0 +1,65 @@
+% Seção 3.1. Números \val{eda.*}, figuras f_eda_* e tabelas t_eda_* vêm de src/eda.py.
+\subsection{Base de dados}\label{sec:base}
+
+\paragraph{Origem e recorte.} A base parte do arquivo consolidado do Atlas Digital de Desastres no Brasil~\cite{atlas_digital}, com \val{eda.n.atlas} registros de 1991 a 2025, um por protocolo do S2iD. Cada registro traz o município, a data, a tipologia segundo a Cobrade, os danos e prejuízos declarados no FIDE e o status, \emph{Reconhecido} ou \emph{Registro}. Os valores em reais estão corrigidos pelo IGP-DI para dezembro de 2022 e refletem a situação no momento do registro~\cite{atlas_manual}. A Tabela~\ref{tab:funil} mostra os filtros aplicados:
+\begin{itemize}
+\item \textbf{Eventos de \val{eda.ano.ini} a \val{eda.ano.fim}.} O FIDE se tornou o registro padrão no S2iD a partir de 2013, e 2025 ainda tem pedidos em análise.
+\item \textbf{Só protocolos FIDE.} A segunda parte do protocolo (\code{UF-F-IBGE-COBRADE-DATA}) indica o tipo de documento. No período, \val{eda.n.naof} protocolos têm outra letra (\val{eda.letras.naof}), de documentos anteriores ao FIDE, e só \val{eda.n.naof.reconhecido} deles foi reconhecido, contra \val{eda.pct.f.reconhecido} entre os FIDE do período, antes dos dois filtros seguintes (na base final, \val{eda.pct.reconhecido}). Mantida como atributo, a letra entregaria o alvo: é vazamento, e por isso o protocolo fica fora dos atributos.
+\item \textbf{Sem doenças infecciosas}, como pediu a disciplina.
+\item \textbf{Sem duplicatas.} Quando o mesmo município registrou o mesmo tipo de desastre na mesma data mais de uma vez, fica o registro de maior dano e prejuízo, a regra do próprio Atlas~\cite{atlas_manual}.
+\end{itemize}
+A base final tem \val{eda.n.base} registros de \val{eda.n.municipios} municípios das \val{eda.n.uf} UFs. Cada município foi unido, pelo código IBGE, à população, à área e à densidade do Censo 2022 e ao PIB municipal de 2022, obtidos pela API SIDRA do IBGE~\cite{ibge_sidra}. A junção cobriu \val{eda.ibge.cobertura} dos registros.
+
+\begin{table}[H]
+\centering\small
+\caption{Funil de registros, do arquivo do Atlas à base final.}\label{tab:funil}
+\input{gerado/t_eda_funil}
+\end{table}
+
+\paragraph{Atributos e alvo.} São \val{eda.n.atributos} atributos (Tabela~\ref{tab:atributos}; o tipo de cada grupo está no Apêndice~\ref{ap:tipos}). Todos são conhecidos antes da decisão, exceto o perfil do município no IBGE, de 2022, aplicado a todos os anos. Os \val{eda.n.categoricos} categóricos são nominais: UF (\val{eda.n.uf} valores), grande região (\val{eda.n.regioes}), tipologia (\val{eda.n.tipologias}) e grupo do desastre (\val{eda.n.grupos}); com codificação \emph{one-hot}, os \val{eda.n.atributos} atributos viram \val{eda.n.onehot} colunas. Os \val{eda.n.numericos} numéricos incluem contagens de pessoas e de edificações, valores em reais, percentuais de danos ambientais, os dados do IBGE e quatro razões derivadas, como o prejuízo por habitante. O protocolo, o nome do município, o código IBGE e o código Cobrade ficam fora, porque são identificadores ou repetem a tipologia. O alvo vale 1 em \val{eda.n.reconhecido} registros (\val{eda.pct.reconhecido}) e 0 em \val{eda.n.registro}. A razão entre as classes é $\mathrm{IR} = \val{eda.ir}$, e a base não precisa de balanceamento.
+
+\begin{table}[H]
+\centering\small
+\caption{Atributos por grupo: quantos são, a fração de valores ausentes e a fração de valores positivos (faixa entre os atributos do grupo).}\label{tab:atributos}
+\input{gerado/t_eda_atributos}
+\end{table}
+
+\paragraph{O padrão mais forte: o tipo de desastre.} A Figura~\ref{fig:taxas} mostra a taxa de reconhecimento por tipologia, região e ano. Estiagem e seca é a tipologia mais frequente, com \val{eda.pct.estiagem} da base, e a mais reconhecida, com \val{eda.taxa.estiagem}. No outro extremo ficam os movimentos de massa (\val{eda.taxa.massa}), as ondas de frio (\val{eda.taxa.frio}) e as ondas de calor e baixa umidade, sem nenhum reconhecimento em \val{eda.n.tipo.min} registros. Entre as regiões, o Nordeste tem \val{eda.taxa.ne} de registros reconhecidos, e o Centro-Oeste, \val{eda.taxa.co}; em Pernambuco são \val{eda.taxa.pe}, em \val{eda.n.pe} registros. Região e tipo, porém, se confundem: \val{eda.pct.seca.ne} dos registros do Nordeste são de estiagem e seca, contra \val{eda.pct.seca.co} no Centro-Oeste. Sem a estiagem, a taxa do Nordeste cai para \val{eda.taxa.semseca.ne}, abaixo da do Sul (\val{eda.taxa.semseca.s}). Ao longo do tempo, a taxa cai de \val{eda.taxa.ano.ini} em \val{eda.ano.ini} para \val{eda.taxa.ano.fim} em \val{eda.ano.fim}, e o ano entra como atributo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f_eda_taxa_tipo_regiao.pdf}
+\caption{Taxa de reconhecimento por tipologia (com o número de registros), por grande região e por ano do evento. A linha tracejada é a média da base, \val{eda.pct.reconhecido}.}\label{fig:taxas}
+\end{figure}
+
+\paragraph{Distribuições, caudas longas e \emph{outliers}.} Os danos e prejuízos têm caudas muito longas (Figura~\ref{fig:caudas}). O prejuízo total tem mediana de \val{eda.pe.mediana}, percentil 99 de \val{eda.pe.p99} e máximo de \val{eda.pe.max}, com assimetria de \val{eda.pe.assimetria}; nos danos materiais, a assimetria chega a \val{eda.dm.assimetria}. A regra de 1,5 vez o intervalo interquartílico marca como \emph{outliers} de \val{eda.iqr.bruto.min} a \val{eda.iqr.bruto.max} dos registros nos totais de danos e prejuízos, porque a maioria dos valores fica perto de zero. Na escala $\ln(1+x)$, a mesma regra não marca nenhum. Não removemos registros: um valor extremo pode ser um desastre real de grande porte, e a base não permite separá-lo de um erro de preenchimento. Em vez disso, a grade testa a transformação logarítmica como uma das escalas. O extremo também não garante o reconhecimento: o maior dano material da base, \val{eda.dano.max} (\val{eda.dano.max.mun}, \val{eda.dano.max.ano}, \val{eda.dano.max.tipo}), tem status \emph{\val{eda.dano.max.status}}. A Figura~\ref{fig:caudas} também mostra que os reconhecidos declaram, em geral, danos e prejuízos maiores, e que a população do município pouco separa as classes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{f_eda_caudas.pdf}
+\caption{Distribuição dos valores positivos de três totais do FIDE e da população do município, por classe, em escala logarítmica. Em cada painel, a fração de zeros na base e em cada classe.}\label{fig:caudas}
+\end{figure}
+
+\paragraph{Valores ausentes e zeros ambíguos.} Os vazios reais estão em poucos campos: os danos ambientais faltam em \val{eda.na.da.min} a \val{eda.na.da.max} dos registros, porque só começam a ser preenchidos em \val{dados.da.ano.inicio} e, mesmo depois, ficam vazios na maior parte deles; o número de setores afetados, em \val{eda.na.setores}; e \val{eda.n.datas.na} registros tinham data de registro anterior à do evento, um erro de digitação que virou ausente. Como \val{eda.pct.incompletas} dos registros têm algum campo vazio, remover as linhas incompletas não é uma opção, e a grade compara a imputação por zero com a imputação pela mediana. Os danos humanos e materiais e os prejuízos, ao contrário, nunca estão vazios: a fonte grava zero tanto para ``nenhum dano'' quanto para ``não informado''~\cite{atlas_manual}. Em \val{eda.pct.zeros} dos registros, todos esses campos são zero. Esses registros são reconhecidos em \val{eda.pct.zeros.reconhecido} dos casos, contra \val{eda.pct.naozeros.reconhecido} nos demais, e a diferença aparece em todas as tipologias com ao menos 30 registros em cada grupo (Figura~\ref{fig:zeros}). O zero, portanto, carrega informação, provavelmente porque parte deles é dano não informado, o caso MNAR da Seção~\ref{sec:prep}. O kNN o trata como um valor medido.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{f_eda_zeros.pdf}
+\caption{Taxa de reconhecimento por tipologia, nos registros com todos os danos e prejuízos zerados e nos registros com algum valor informado. À direita, quantos registros zerados há em cada tipologia; ficam fora as tipologias com menos de 30 registros em um dos grupos.}\label{fig:zeros}
+\end{figure}
+
+\paragraph{O preenchimento mudou com o tempo.} Três sinais mostram que o mesmo campo não significa a mesma coisa em todos os anos. Os danos ambientais só começam a ser preenchidos em \val{dados.da.ano.inicio}. De \val{eda.ano.ini} a \val{form.vazio.ano.fim}, \val{form.vazio.taxa.antes} dos formulários sem nenhum dano informado foram reconhecidos; depois, só \val{form.vazio.taxa.depois}. E em \val{dados.dias.zero.anos}, a data de registro repete a do evento em \val{dados.dias.zero.pct} dos registros, contra \val{dados.dias.zero.pct.outros} nos demais anos, de modo que os dias até o registro marcam mais o período que a demora.
+
+\paragraph{Redundâncias.} A base repete informação de três formas.
+\begin{itemize}
+\item \textbf{Totais.} Cada total do FIDE é a soma das suas partes: em \val{eda.soma.dh} dos registros nos danos humanos, \val{eda.soma.dm} nos danos materiais, \val{eda.soma.pepl} nos prejuízos públicos e \val{eda.soma.pepr} nos privados. Com tolerância de 1\%, a soma confere em \val{eda.soma1.min} dos registros, nos quatro grupos.
+\item \textbf{Categorias aninhadas.} O código Cobrade determina a tipologia e o grupo. A tipologia determina o grupo, com \val{eda.n.tipo.multigrupo} exceções que reúnem códigos de grupos diferentes: \val{eda.tipo.multigrupo}.
+\item \textbf{Razões derivadas.} O prejuízo por habitante e o prejuízo sobre o PIB acompanham os totais de prejuízo.
+\end{itemize}
+Entre os \val{eda.n.numericos} atributos numéricos, \val{eda.corr.spearman.n} pares têm correlação de Spearman acima de 0,9, e só \val{eda.corr.pearson.n} pares, de Pearson (Figura~\ref{fig:redundancia}). Na escala $\ln(1+x)$, são \val{eda.corr.log.n} pares de Pearson. Mantivemos os totais e as partes na base. O filtro de correlação da grade é que decide, em cada \emph{fold}, quais repetições descartar (Seção~\ref{sec:prep}).
+
+\begin{figure}[H]
+\centering
+\includegraphics{f_eda_redundancia.pdf}
+\caption{Correlação de Spearman, em valor absoluto, entre atributos numéricos selecionados, agrupados em danos humanos, danos materiais, prejuízos, extensão e tempo, IBGE e razões derivadas. Valores a partir de 0,8 estão anotados.}\label{fig:redundancia}
+\end{figure}

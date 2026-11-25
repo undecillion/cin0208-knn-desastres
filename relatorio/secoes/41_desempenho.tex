@@ -1,0 +1,43 @@
+% Seção 4.1. Números: \val{} de gerado/numeros.tex; afirmações conferidas em gerado/premissas.txt.
+
+\subsection{Desempenho dos modelos}\label{sec:desempenho}
+
+A Figura~\ref{fig:panorama} ordena as \val{exp.n.config} configurações pela AUC média. A distância entre a melhor e a pior é de \val{grade.amplitude.auc}: o mesmo kNN, com os mesmos cinco vizinhos, vai de \val{pior.auc} a \val{melhor.auc} conforme a representação dos dados. A maior parte da grade fica num patamar alto, com \val{grade.n.acima.90} configurações acima de 0,90 e \val{grade.n.acima.92} acima de 0,92. A queda à direita reúne as configurações sem escala (Seção~\ref{sec:efeito}). As médias são estáveis entre os \emph{folds}: o desvio-padrão mediano da AUC é \val{grade.dp.mediano}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{f_res_panorama.pdf}
+\caption{AUC média das \val{exp.n.config} configurações, em ordem decrescente, com a faixa de um desvio-padrão entre os \val{exp.n.folds} \emph{folds}.}\label{fig:panorama}
+\end{figure}
+
+A Tabela~\ref{tab:top} lista as dez melhores. Todas usam $\ln(1+x)$ seguido de Z-score, e \val{top10.arvores.n} selecionam os atributos por árvores. As \val{grade.plato.n} primeiras diferem da melhor por menos de um desvio-padrão entre \emph{folds}. A melhor configuração foi a primeira em apenas \val{melhor.vezes.primeiro} dos \val{exp.n.folds} \emph{folds}, e, no pior deles, ficou em \val{melhor.rank.pior.fold}.º lugar. O topo é, portanto, um platô de configurações equivalentes, e não um vencedor isolado. O que as distingue das demais é a escala, e não o detalhe de cada etapa.
+
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{As dez configurações de maior AUC média (média $\pm$ desvio-padrão em \val{exp.n.folds} \emph{folds}). ``Dim.'' é o número de colunas que chegam ao kNN.}\label{tab:top}
+\input{gerado/t_res_top}
+\end{table}
+
+\paragraph{A melhor configuração.} Imputação por \val{melhor.ausentes}, codificação \val{melhor.codificacao}, escala \val{melhor.escala}, seleção por \val{melhor.selecao} e \val{melhor.pca}. Ela chega a AUC \val{melhor.auc} $\pm$ \val{melhor.auc.dp}, F1 \val{melhor.f1} $\pm$ \val{melhor.f1.dp} e acurácia \val{melhor.acuracia} $\pm$ \val{melhor.acuracia.dp}, com \val{melhor.dim} dimensões. A matriz de confusão média (Figura~\ref{fig:confusao}, à esquerda) mostra o tipo de erro. Num \emph{fold} de \val{melhor.n.teste} registros, o modelo prevê como não reconhecidos \val{melhor.fn} registros que foram reconhecidos, e como reconhecidos \val{melhor.fp} que ficaram só no registro. A sensibilidade é de \val{melhor.sens} e a especificidade, de \val{melhor.espec}: o kNN erra mais por prever reconhecimento demais. Na configuração mediana, é o outro erro que cresce: a sensibilidade cai para \val{mediana.sens}, e a especificidade fica em \val{mediana.espec}. Na pior, crescem os dois (\val{pior.sens} e \val{pior.espec}). Os falsos positivos são registros que, pelos dados do FIDE, se parecem com desastres reconhecidos, mas não obtiveram reconhecimento. Entre eles podem estar pedidos que nem chegaram a ser feitos, que a base não distingue (Seção~\ref{sec:introducao}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{f_res_confusao.pdf}
+\caption{Matrizes de confusão médias por \emph{fold} da melhor configuração, da mediana e da pior (contagens e porcentagem de cada linha).}\label{fig:confusao}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.62\linewidth]{f_res_roc.pdf}
+\caption{Curvas ROC da melhor configuração, da mediana e da pior, com as probabilidades fora do \emph{fold} de toda a base.}\label{fig:roc}
+\end{figure}
+
+\paragraph{As curvas ROC.} A Figura~\ref{fig:roc} junta as probabilidades fora do \emph{fold} de toda a base. A AUC agregada é \val{roc.melhor.agregada} na melhor configuração, \val{roc.mediana.agregada} na mediana e \val{roc.pior.agregada} na pior. Como $\hat{p}$ só assume seis valores, cada curva tem poucos vértices. Na curva interpolada, com 10\% de falsos positivos, a melhor configuração detecta \val{roc.melhor.tpr10} dos reconhecidos, a mediana \val{roc.mediana.tpr10} e a pior \val{roc.pior.tpr10}. É nessa região de poucos falsos positivos que a representação faz mais diferença.
+
+\paragraph{As piores configurações.} As cinco piores (Tabela~\ref{tab:piores}) não têm escala, selecionam só 25\% dos atributos por informação mútua e passam pela PCA. Sem escala, os valores em reais, que chegam a bilhões, concentram quase toda a variância, e a PCA de 90\% guarda cerca de \val{piores.dim} componentes. O kNN passa a comparar desastres quase só pelo tamanho do prejuízo.
+
+\begin{table}[!htb]
+\centering\scriptsize
+\caption{As cinco configurações de menor AUC média.}\label{tab:piores}
+\input{gerado/t_res_piores}
+\end{table}

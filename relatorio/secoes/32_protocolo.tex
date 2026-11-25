@@ -1,0 +1,55 @@
+% Seção 3.2. Números: \val{} de gerado/numeros.tex, escrito por relatorio/gerar.py.
+
+\subsection{Protocolo experimental}\label{sec:protocolo}
+
+\paragraph{Divisão dos dados.} Usamos validação cruzada estratificada em \val{exp.n.folds} partes~\cite{kohavi1995}, com embaralhamento e semente \val{exp.semente}, pelo \code{StratifiedKFold} do scikit-learn. As mesmas dez divisões servem a todas as configurações, de modo que duas configurações são sempre comparadas sobre os mesmos registros de teste: as comparações da Seção~\ref{sec:resultados} são pareadas. A estratificação preserva em cada parte a proporção de \val{dados.pct.reconhecido} de registros reconhecidos. A mesma semente fixa tudo o mais que envolve sorteio: as árvores da seleção (\emph{ExtraTrees}), a estimativa da informação mútua e as divisões agrupadas das análises de robustez.
+
+\paragraph{Vazamento de dados.} Duas medidas evitam que o modelo veja, no treino, algo que não teria na prática, e duas análises medem o quanto registros aparentados facilitam a tarefa.
+\begin{itemize}
+\item \textbf{Só atributos anteriores à decisão.} Ficaram fora da base o protocolo, cuja letra identifica o tipo de documento e quase determina o status nos registros anteriores ao FIDE, e os campos de texto livre. A exceção é o perfil do município, do IBGE de 2022, aplicado a todos os anos.
+\item \textbf{Tudo o que aprende com os dados é ajustado dentro do \emph{fold}.} A mediana da imputação, os parâmetros da escala, as pontuações da seleção e as componentes da PCA são calculados só nos nove décimos de treino e aplicados ao décimo de teste. A lista de categorias de cada atributo nominal é fixada com todos os valores possíveis (as UFs, as tipologias), sem usar o alvo nem frequências.
+\item \textbf{Registros quase repetidos.} Dois registros do mesmo município, com a mesma tipologia e exatamente os mesmos danos e prejuízos, diferentes de zero, podem ser o mesmo desastre registrado duas vezes e cair um no treino e outro no teste. São \val{dados.n.gemeos} registros (\val{dados.pct.gemeos} da base). Com tudo zerado, a repetição é mais comum (\val{dados.pct.repetidos.zerados} da base), mas aí o que se repete é o formulário vazio, e não o desastre. A Seção~\ref{sec:analise} repete a melhor configuração com os municípios inteiros separados entre treino e teste.
+\item \textbf{Registros do mesmo evento.} Um desastre costuma gerar registros em vários municípios ao mesmo tempo, e eles tendem a receber a mesma decisão. A validação cruzada aleatória deixa esses registros dos dois lados da divisão. Não é informação do futuro, mas torna a tarefa mais fácil que a de prever um evento novo. A Seção~\ref{sec:analise} mede o efeito com \emph{folds} agrupados por evento.
+\end{itemize}
+
+\paragraph{\emph{Pipeline} de pré-processamento.} A ordem das etapas, todas ajustadas no treino de cada \emph{fold}, é:
+\[
+\text{imputação} \;\rightarrow\; \text{codificação} \;\rightarrow\; \text{escala} \;\rightarrow\; \text{seleção} \;\rightarrow\; \text{PCA} \;\rightarrow\; \text{kNN}\ (k = 5).
+\]
+A imputação age sobre os \val{dados.n.numericos} atributos numéricos, e os \val{dados.n.categoricos} atributos nominais (UF, região, tipologia e grupo) passam pela codificação. Depois dela, a matriz tem \val{dados.n.onehot} colunas com \emph{one-hot} e \val{dados.n.ordinal} com códigos ordinais. A escala age sobre os atributos numéricos e, na codificação ordinal, também sobre os códigos; as colunas \emph{one-hot} ficam em 0 e 1 (Seção~\ref{sec:prep}). A seleção e a PCA atuam sobre a matriz já escalonada. A Tabela~\ref{tab:fatores} lista os níveis de cada etapa. Todas as combinações dão $\val{exp.produto} = \val{exp.n.config}$ configurações distintas, cada uma avaliada em \val{exp.n.folds} \emph{folds}: \val{exp.n.ajustes} ajustes do kNN. O Apêndice~\ref{ap:todas} lista as \val{exp.n.config} configurações com seus resultados.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Fatores da grade de experimentos e seus níveis.}\label{tab:fatores}
+\begin{tabular}{lp{0.62\textwidth}}
+\toprule
+Etapa & Níveis \\
+\midrule
+Ausentes & imputação por zero (campo vazio lido como ``nenhum''); imputação pela mediana do treino \\
+Codificação & \emph{one-hot}; ordinal (inteiros em ordem alfabética) \\
+Escala & nenhuma; Min-Max; Z-score; $\ln(1+x)$ seguido de Z-score \\
+Seleção & todos os atributos; 50\% e 25\% de maior informação mútua (IM) com a classe; filtro de correlação ($\lvert r\rvert > 0{,}9$); metade mais importante em ExtraTrees (100 árvores) \\
+PCA & sem PCA; 90\%, 95\% e 99\% da variância explicada \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Implementação.} Cada configuração corresponde a um \code{Pipeline} do scikit-learn~\cite{pedregosa2011}. Para não repetir trabalho, a grade agrupa, dentro de cada \emph{fold}, as 20 configurações que compartilham imputação, codificação e escala: o pré-processamento é ajustado uma vez, as pontuações de informação mútua servem aos dois cortes (50\% e 25\%), e uma única PCA completa é cortada em 90, 95 e 99\%, pela mesma regra do scikit-learn. Um teste do código confere, em seis configurações sorteadas, que esse laço e o \code{Pipeline} dão as mesmas métricas. As probabilidades fora do \emph{fold} das análises complementares, calculadas com o \code{Pipeline}, reproduzem a AUC da grade em cada um dos dez \emph{folds}, na melhor configuração e na mediana. Como a base tem muitos vetores idênticos, os empates entre vizinhos são frequentes. Seu desempate depende do arredondamento das operações de ponto flutuante, que muda com o número de \emph{threads} da biblioteca de álgebra linear. Por isso, cada processo roda com um único \emph{thread}, e os resultados são reproduzíveis exatamente. Com mais \emph{threads}, a AUC varia na quarta casa decimal. Pelo mesmo motivo, nas configurações sem escala, em que os valores chegam a bilhões, a projeção da PCA no laço e no \code{Pipeline} difere no arredondamento o bastante para mudar alguns desempates: na pior configuração, a AUC de um \emph{fold} muda até \val{verif.pior.dif.max}.
+
+\paragraph{Métricas.} Sejam VP, VN, FP e FN os verdadeiros e falsos positivos e negativos, com a classe positiva \emph{reconhecido}. Em cada \emph{fold} medimos a acurácia, $(\mathrm{VP}+\mathrm{VN})/n$; o F1, média harmônica da precisão, $\mathrm{VP}/(\mathrm{VP}+\mathrm{FP})$, e da sensibilidade, $\mathrm{VP}/(\mathrm{VP}+\mathrm{FN})$; a especificidade, $\mathrm{VN}/(\mathrm{VN}+\mathrm{FP})$; a matriz de confusão; e a AUC~\cite{fawcett2006}. A curva ROC traça a sensibilidade contra $1 -$ especificidade em todos os cortes do escore $\hat{p}$, a fração de vizinhos reconhecidos (Seção~\ref{sec:knn}). A AUC, a área sob ela, é a probabilidade de um registro reconhecido sorteado ter escore maior que um não reconhecido, com empates contados pela metade. A acurácia, a precisão, a sensibilidade e o F1 usam o corte da votação majoritária. Reportamos a média e o desvio-padrão ao longo dos \val{exp.n.folds} \emph{folds}, e a matriz de confusão média. A AUC é a métrica principal: não depende de um corte e não é inflada pela classe mais frequente. As configurações são ordenadas pela AUC média.
+
+\paragraph{Análises complementares.} Na configuração de maior AUC média, com as mesmas divisões da grade:
+\begin{itemize}
+\item o kNN fora do padrão: $k$ de 1 a 101, votos ponderados pela distância e a distância de Manhattan;
+\item uma ablação, retirando grupos de atributos (IBGE, UF e região, danos e prejuízos), para responder à pergunta da Seção~\ref{sec:introducao};
+\item curvas ROC com as probabilidades fora do \emph{fold} da melhor configuração, da mediana e da pior.
+\end{itemize}
+Com divisões próprias, três validações de robustez, na melhor configuração e na recomendada na Seção~\ref{sec:conclusoes}, a melhor sem PCA: dez \emph{folds} estratificados agrupados por município, nos quais nenhum município aparece no treino e no teste; dez agrupados por evento, aproximado pelo conjunto de registros com a mesma UF, a mesma tipologia, o mesmo ano e o mesmo mês; e uma divisão temporal, com treino nos registros de 2013 a 2020 e teste nos de 2021 a 2024.
+
+\paragraph{Ambiente computacional.} A Tabela~\ref{tab:ambiente} traz as versões. A grade levou \val{exp.duracao.min} minutos em \val{exp.jobs} processos paralelos. O código, com as instruções para reproduzir todos os números, tabelas e figuras deste relatório, acompanha a entrega.
+
+\begin{table}[!htb]
+\centering\small
+\caption{Ambiente computacional.}\label{tab:ambiente}
+\input{gerado/t_amb}
+\end{table}

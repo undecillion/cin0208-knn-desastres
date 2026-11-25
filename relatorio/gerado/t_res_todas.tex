@@ -1,0 +1,333 @@
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r lllll r ccc@{}}
+\toprule
+\# & Ausentes & Codif. & Escala & Seleção & PCA & Dim. & AUC & F1 & Acurácia \\
+\midrule
+\endfirsthead
+\toprule
+\# & Ausentes & Codif. & Escala & Seleção & PCA & Dim. & AUC & F1 & Acurácia \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & zero & ordinal & log + Z-score & árvores & PCA 95\% & 21 & 0{,}926 $\pm$ 0{,}005 & 0{,}894 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+2 & zero & ordinal & log + Z-score & árvores & PCA 99\% & 27 & 0{,}925 $\pm$ 0{,}005 & 0{,}894 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+3 & zero & ordinal & log + Z-score & árvores & sem PCA & 34 & 0{,}925 $\pm$ 0{,}005 & 0{,}893 $\pm$ 0{,}004 & 0{,}875 $\pm$ 0{,}005 \\
+4 & zero & ordinal & log + Z-score & árvores & PCA 90\% & 17 & 0{,}924 $\pm$ 0{,}005 & 0{,}892 $\pm$ 0{,}005 & 0{,}873 $\pm$ 0{,}006 \\
+5 & zero & one-hot & log + Z-score & árvores & sem PCA & 58 & 0{,}923 $\pm$ 0{,}004 & 0{,}889 $\pm$ 0{,}003 & 0{,}870 $\pm$ 0{,}004 \\
+6 & mediana & ordinal & log + Z-score & árvores & PCA 95\% & 21 & 0{,}923 $\pm$ 0{,}006 & 0{,}893 $\pm$ 0{,}005 & 0{,}874 $\pm$ 0{,}006 \\
+7 & mediana & ordinal & log + Z-score & árvores & sem PCA & 34 & 0{,}923 $\pm$ 0{,}005 & 0{,}891 $\pm$ 0{,}006 & 0{,}872 $\pm$ 0{,}007 \\
+8 & zero & one-hot & log + Z-score & todos & sem PCA & 115 & 0{,}923 $\pm$ 0{,}004 & 0{,}888 $\pm$ 0{,}004 & 0{,}869 $\pm$ 0{,}005 \\
+9 & mediana & ordinal & log + Z-score & árvores & PCA 99\% & 27 & 0{,}923 $\pm$ 0{,}005 & 0{,}892 $\pm$ 0{,}005 & 0{,}873 $\pm$ 0{,}006 \\
+10 & zero & one-hot & log + Z-score & árvores & PCA 99\% & 41 & 0{,}923 $\pm$ 0{,}004 & 0{,}888 $\pm$ 0{,}003 & 0{,}869 $\pm$ 0{,}004 \\
+11 & mediana & ordinal & log + Z-score & árvores & PCA 90\% & 17 & 0{,}923 $\pm$ 0{,}005 & 0{,}893 $\pm$ 0{,}005 & 0{,}874 $\pm$ 0{,}006 \\
+12 & mediana & one-hot & log + Z-score & árvores & sem PCA & 58 & 0{,}922 $\pm$ 0{,}005 & 0{,}890 $\pm$ 0{,}004 & 0{,}871 $\pm$ 0{,}005 \\
+13 & zero & ordinal & log + Z-score & IM 50\% & PCA 95\% & 21 & 0{,}922 $\pm$ 0{,}007 & 0{,}890 $\pm$ 0{,}005 & 0{,}870 $\pm$ 0{,}006 \\
+14 & mediana & one-hot & log + Z-score & todos & sem PCA & 115 & 0{,}922 $\pm$ 0{,}005 & 0{,}886 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}006 \\
+15 & zero & one-hot & log + Z-score & correlação & sem PCA & 111 & 0{,}922 $\pm$ 0{,}005 & 0{,}886 $\pm$ 0{,}004 & 0{,}868 $\pm$ 0{,}005 \\
+16 & zero & ordinal & log + Z-score & IM 50\% & sem PCA & 34 & 0{,}921 $\pm$ 0{,}007 & 0{,}889 $\pm$ 0{,}007 & 0{,}870 $\pm$ 0{,}009 \\
+17 & mediana & one-hot & log + Z-score & árvores & PCA 99\% & 41 & 0{,}921 $\pm$ 0{,}005 & 0{,}889 $\pm$ 0{,}004 & 0{,}870 $\pm$ 0{,}004 \\
+18 & zero & ordinal & log + Z-score & IM 50\% & PCA 99\% & 27 & 0{,}921 $\pm$ 0{,}006 & 0{,}889 $\pm$ 0{,}007 & 0{,}870 $\pm$ 0{,}008 \\
+19 & zero & one-hot & log + Z-score & todos & PCA 99\% & 72 & 0{,}921 $\pm$ 0{,}004 & 0{,}885 $\pm$ 0{,}004 & 0{,}866 $\pm$ 0{,}005 \\
+20 & zero & one-hot & log + Z-score & IM 50\% & sem PCA & 57 & 0{,}920 $\pm$ 0{,}005 & 0{,}890 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}006 \\
+21 & mediana & one-hot & log + Z-score & IM 50\% & sem PCA & 57 & 0{,}920 $\pm$ 0{,}006 & 0{,}887 $\pm$ 0{,}005 & 0{,}867 $\pm$ 0{,}006 \\
+22 & zero & ordinal & log + Z-score & todos & PCA 99\% & 58 & 0{,}920 $\pm$ 0{,}005 & 0{,}885 $\pm$ 0{,}005 & 0{,}866 $\pm$ 0{,}005 \\
+23 & zero & ordinal & log + Z-score & IM 50\% & PCA 90\% & 18 & 0{,}920 $\pm$ 0{,}007 & 0{,}888 $\pm$ 0{,}006 & 0{,}868 $\pm$ 0{,}007 \\
+24 & mediana & ordinal & log + Z-score & IM 50\% & PCA 95\% & 21 & 0{,}920 $\pm$ 0{,}007 & 0{,}889 $\pm$ 0{,}007 & 0{,}870 $\pm$ 0{,}008 \\
+25 & mediana & ordinal & log + Z-score & IM 50\% & PCA 99\% & 27 & 0{,}920 $\pm$ 0{,}007 & 0{,}889 $\pm$ 0{,}007 & 0{,}869 $\pm$ 0{,}009 \\
+26 & zero & one-hot & log + Z-score & correlação & PCA 99\% & 69 & 0{,}919 $\pm$ 0{,}005 & 0{,}883 $\pm$ 0{,}005 & 0{,}864 $\pm$ 0{,}006 \\
+27 & zero & ordinal & log + Z-score & todos & sem PCA & 68 & 0{,}919 $\pm$ 0{,}005 & 0{,}885 $\pm$ 0{,}005 & 0{,}867 $\pm$ 0{,}006 \\
+28 & zero & one-hot & log + Z-score & IM 50\% & PCA 99\% & 40 & 0{,}919 $\pm$ 0{,}006 & 0{,}888 $\pm$ 0{,}004 & 0{,}869 $\pm$ 0{,}005 \\
+29 & mediana & one-hot & log + Z-score & correlação & sem PCA & 111 & 0{,}919 $\pm$ 0{,}005 & 0{,}884 $\pm$ 0{,}005 & 0{,}865 $\pm$ 0{,}005 \\
+30 & mediana & ordinal & log + Z-score & IM 50\% & PCA 90\% & 18 & 0{,}919 $\pm$ 0{,}007 & 0{,}889 $\pm$ 0{,}007 & 0{,}870 $\pm$ 0{,}008 \\
+31 & mediana & ordinal & log + Z-score & IM 50\% & sem PCA & 34 & 0{,}919 $\pm$ 0{,}006 & 0{,}888 $\pm$ 0{,}007 & 0{,}869 $\pm$ 0{,}009 \\
+32 & zero & ordinal & log + Z-score & todos & PCA 90\% & 41 & 0{,}919 $\pm$ 0{,}005 & 0{,}886 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}007 \\
+33 & zero & ordinal & log + Z-score & todos & PCA 95\% & 49 & 0{,}919 $\pm$ 0{,}004 & 0{,}884 $\pm$ 0{,}005 & 0{,}865 $\pm$ 0{,}006 \\
+34 & mediana & one-hot & log + Z-score & todos & PCA 99\% & 72 & 0{,}919 $\pm$ 0{,}005 & 0{,}884 $\pm$ 0{,}006 & 0{,}865 $\pm$ 0{,}007 \\
+35 & mediana & one-hot & log + Z-score & IM 50\% & PCA 99\% & 40 & 0{,}919 $\pm$ 0{,}006 & 0{,}886 $\pm$ 0{,}004 & 0{,}867 $\pm$ 0{,}005 \\
+36 & zero & one-hot & log + Z-score & árvores & PCA 95\% & 29 & 0{,}918 $\pm$ 0{,}005 & 0{,}883 $\pm$ 0{,}005 & 0{,}864 $\pm$ 0{,}006 \\
+37 & zero & ordinal & log + Z-score & correlação & sem PCA & 64 & 0{,}918 $\pm$ 0{,}004 & 0{,}882 $\pm$ 0{,}005 & 0{,}862 $\pm$ 0{,}005 \\
+38 & mediana & ordinal & log + Z-score & todos & PCA 99\% & 58 & 0{,}918 $\pm$ 0{,}006 & 0{,}883 $\pm$ 0{,}005 & 0{,}864 $\pm$ 0{,}006 \\
+39 & zero & ordinal & log + Z-score & correlação & PCA 99\% & 57 & 0{,}917 $\pm$ 0{,}005 & 0{,}882 $\pm$ 0{,}005 & 0{,}863 $\pm$ 0{,}006 \\
+40 & mediana & ordinal & log + Z-score & todos & sem PCA & 68 & 0{,}917 $\pm$ 0{,}005 & 0{,}883 $\pm$ 0{,}005 & 0{,}864 $\pm$ 0{,}006 \\
+41 & mediana & ordinal & log + Z-score & todos & PCA 90\% & 42 & 0{,}917 $\pm$ 0{,}006 & 0{,}883 $\pm$ 0{,}006 & 0{,}863 $\pm$ 0{,}007 \\
+42 & mediana & one-hot & log + Z-score & correlação & PCA 99\% & 69 & 0{,}917 $\pm$ 0{,}005 & 0{,}881 $\pm$ 0{,}006 & 0{,}862 $\pm$ 0{,}007 \\
+43 & zero & ordinal & log + Z-score & correlação & PCA 95\% & 49 & 0{,}917 $\pm$ 0{,}005 & 0{,}881 $\pm$ 0{,}006 & 0{,}861 $\pm$ 0{,}006 \\
+44 & mediana & ordinal & log + Z-score & todos & PCA 95\% & 49 & 0{,}917 $\pm$ 0{,}006 & 0{,}883 $\pm$ 0{,}005 & 0{,}863 $\pm$ 0{,}006 \\
+45 & zero & one-hot & log + Z-score & árvores & PCA 90\% & 23 & 0{,}917 $\pm$ 0{,}006 & 0{,}882 $\pm$ 0{,}004 & 0{,}862 $\pm$ 0{,}005 \\
+46 & zero & ordinal & log + Z-score & correlação & PCA 90\% & 41 & 0{,}917 $\pm$ 0{,}006 & 0{,}882 $\pm$ 0{,}007 & 0{,}862 $\pm$ 0{,}008 \\
+47 & mediana & one-hot & log + Z-score & árvores & PCA 95\% & 29 & 0{,}917 $\pm$ 0{,}004 & 0{,}882 $\pm$ 0{,}004 & 0{,}862 $\pm$ 0{,}005 \\
+48 & zero & one-hot & log + Z-score & todos & PCA 95\% & 51 & 0{,}916 $\pm$ 0{,}004 & 0{,}881 $\pm$ 0{,}004 & 0{,}861 $\pm$ 0{,}005 \\
+49 & zero & one-hot & log + Z-score & IM 50\% & PCA 95\% & 27 & 0{,}916 $\pm$ 0{,}006 & 0{,}882 $\pm$ 0{,}005 & 0{,}862 $\pm$ 0{,}006 \\
+50 & mediana & one-hot & log + Z-score & árvores & PCA 90\% & 23 & 0{,}915 $\pm$ 0{,}005 & 0{,}882 $\pm$ 0{,}004 & 0{,}863 $\pm$ 0{,}005 \\
+51 & mediana & ordinal & log + Z-score & correlação & sem PCA & 64 & 0{,}915 $\pm$ 0{,}006 & 0{,}880 $\pm$ 0{,}007 & 0{,}860 $\pm$ 0{,}008 \\
+52 & mediana & one-hot & log + Z-score & IM 50\% & PCA 90\% & 22 & 0{,}915 $\pm$ 0{,}006 & 0{,}882 $\pm$ 0{,}005 & 0{,}863 $\pm$ 0{,}006 \\
+53 & mediana & ordinal & log + Z-score & correlação & PCA 99\% & 57 & 0{,}915 $\pm$ 0{,}006 & 0{,}880 $\pm$ 0{,}006 & 0{,}861 $\pm$ 0{,}007 \\
+54 & mediana & ordinal & log + Z-score & correlação & PCA 90\% & 42 & 0{,}915 $\pm$ 0{,}006 & 0{,}880 $\pm$ 0{,}006 & 0{,}860 $\pm$ 0{,}008 \\
+55 & mediana & ordinal & log + Z-score & correlação & PCA 95\% & 49 & 0{,}915 $\pm$ 0{,}005 & 0{,}879 $\pm$ 0{,}006 & 0{,}860 $\pm$ 0{,}007 \\
+56 & mediana & one-hot & log + Z-score & IM 50\% & PCA 95\% & 27 & 0{,}914 $\pm$ 0{,}005 & 0{,}882 $\pm$ 0{,}005 & 0{,}862 $\pm$ 0{,}006 \\
+57 & zero & one-hot & log + Z-score & todos & PCA 90\% & 42 & 0{,}914 $\pm$ 0{,}005 & 0{,}878 $\pm$ 0{,}004 & 0{,}858 $\pm$ 0{,}005 \\
+58 & mediana & one-hot & log + Z-score & todos & PCA 95\% & 51 & 0{,}914 $\pm$ 0{,}005 & 0{,}878 $\pm$ 0{,}005 & 0{,}859 $\pm$ 0{,}005 \\
+59 & zero & one-hot & log + Z-score & correlação & PCA 95\% & 51 & 0{,}914 $\pm$ 0{,}005 & 0{,}877 $\pm$ 0{,}005 & 0{,}857 $\pm$ 0{,}005 \\
+60 & zero & one-hot & log + Z-score & IM 50\% & PCA 90\% & 22 & 0{,}914 $\pm$ 0{,}007 & 0{,}881 $\pm$ 0{,}005 & 0{,}861 $\pm$ 0{,}006 \\
+61 & mediana & one-hot & log + Z-score & todos & PCA 90\% & 42 & 0{,}912 $\pm$ 0{,}006 & 0{,}877 $\pm$ 0{,}004 & 0{,}857 $\pm$ 0{,}005 \\
+62 & zero & one-hot & log + Z-score & correlação & PCA 90\% & 42 & 0{,}912 $\pm$ 0{,}006 & 0{,}875 $\pm$ 0{,}005 & 0{,}855 $\pm$ 0{,}005 \\
+63 & zero & ordinal & Z-score & árvores & sem PCA & 34 & 0{,}912 $\pm$ 0{,}003 & 0{,}873 $\pm$ 0{,}005 & 0{,}856 $\pm$ 0{,}005 \\
+64 & zero & ordinal & Z-score & árvores & PCA 99\% & 28 & 0{,}912 $\pm$ 0{,}003 & 0{,}873 $\pm$ 0{,}005 & 0{,}856 $\pm$ 0{,}005 \\
+65 & mediana & one-hot & log + Z-score & correlação & PCA 95\% & 51 & 0{,}912 $\pm$ 0{,}005 & 0{,}874 $\pm$ 0{,}004 & 0{,}854 $\pm$ 0{,}005 \\
+66 & zero & one-hot & Z-score & todos & sem PCA & 115 & 0{,}911 $\pm$ 0{,}005 & 0{,}875 $\pm$ 0{,}003 & 0{,}858 $\pm$ 0{,}004 \\
+67 & zero & one-hot & Z-score & correlação & sem PCA & 112 & 0{,}911 $\pm$ 0{,}005 & 0{,}875 $\pm$ 0{,}003 & 0{,}858 $\pm$ 0{,}004 \\
+68 & zero & one-hot & Z-score & árvores & sem PCA & 58 & 0{,}911 $\pm$ 0{,}005 & 0{,}876 $\pm$ 0{,}004 & 0{,}858 $\pm$ 0{,}004 \\
+69 & mediana & ordinal & Z-score & árvores & PCA 99\% & 28 & 0{,}911 $\pm$ 0{,}005 & 0{,}872 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}006 \\
+70 & mediana & ordinal & Z-score & árvores & sem PCA & 34 & 0{,}911 $\pm$ 0{,}004 & 0{,}872 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}006 \\
+71 & zero & one-hot & Min-Max & correlação & sem PCA & 112 & 0{,}911 $\pm$ 0{,}006 & 0{,}871 $\pm$ 0{,}006 & 0{,}853 $\pm$ 0{,}007 \\
+72 & zero & one-hot & Min-Max & todos & sem PCA & 115 & 0{,}911 $\pm$ 0{,}006 & 0{,}871 $\pm$ 0{,}006 & 0{,}853 $\pm$ 0{,}007 \\
+73 & mediana & one-hot & Z-score & árvores & sem PCA & 58 & 0{,}911 $\pm$ 0{,}005 & 0{,}874 $\pm$ 0{,}004 & 0{,}857 $\pm$ 0{,}005 \\
+74 & zero & one-hot & Z-score & árvores & PCA 99\% & 41 & 0{,}911 $\pm$ 0{,}005 & 0{,}875 $\pm$ 0{,}005 & 0{,}857 $\pm$ 0{,}005 \\
+75 & mediana & one-hot & Min-Max & correlação & PCA 95\% & 29 & 0{,}911 $\pm$ 0{,}005 & 0{,}870 $\pm$ 0{,}006 & 0{,}852 $\pm$ 0{,}007 \\
+76 & mediana & one-hot & Min-Max & todos & PCA 95\% & 29 & 0{,}911 $\pm$ 0{,}005 & 0{,}870 $\pm$ 0{,}006 & 0{,}852 $\pm$ 0{,}007 \\
+77 & mediana & one-hot & Z-score & árvores & PCA 99\% & 39 & 0{,}910 $\pm$ 0{,}005 & 0{,}874 $\pm$ 0{,}004 & 0{,}856 $\pm$ 0{,}005 \\
+78 & zero & one-hot & Min-Max & todos & PCA 99\% & 42 & 0{,}910 $\pm$ 0{,}006 & 0{,}869 $\pm$ 0{,}007 & 0{,}851 $\pm$ 0{,}008 \\
+79 & zero & one-hot & Min-Max & correlação & PCA 99\% & 42 & 0{,}910 $\pm$ 0{,}006 & 0{,}870 $\pm$ 0{,}007 & 0{,}851 $\pm$ 0{,}008 \\
+80 & mediana & one-hot & Z-score & todos & sem PCA & 115 & 0{,}910 $\pm$ 0{,}004 & 0{,}873 $\pm$ 0{,}005 & 0{,}856 $\pm$ 0{,}005 \\
+81 & zero & ordinal & Z-score & árvores & PCA 95\% & 25 & 0{,}910 $\pm$ 0{,}003 & 0{,}873 $\pm$ 0{,}004 & 0{,}855 $\pm$ 0{,}004 \\
+82 & mediana & one-hot & Z-score & correlação & sem PCA & 112 & 0{,}910 $\pm$ 0{,}005 & 0{,}872 $\pm$ 0{,}005 & 0{,}855 $\pm$ 0{,}005 \\
+83 & mediana & ordinal & Min-Max & árvores & PCA 95\% & 7 & 0{,}910 $\pm$ 0{,}006 & 0{,}871 $\pm$ 0{,}005 & 0{,}852 $\pm$ 0{,}006 \\
+84 & mediana & one-hot & Min-Max & correlação & sem PCA & 112 & 0{,}910 $\pm$ 0{,}007 & 0{,}870 $\pm$ 0{,}006 & 0{,}851 $\pm$ 0{,}007 \\
+85 & mediana & one-hot & Min-Max & todos & sem PCA & 115 & 0{,}910 $\pm$ 0{,}007 & 0{,}869 $\pm$ 0{,}005 & 0{,}851 $\pm$ 0{,}006 \\
+86 & mediana & ordinal & Z-score & árvores & PCA 95\% & 25 & 0{,}910 $\pm$ 0{,}004 & 0{,}871 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}006 \\
+87 & mediana & one-hot & log + Z-score & correlação & PCA 90\% & 43 & 0{,}910 $\pm$ 0{,}006 & 0{,}874 $\pm$ 0{,}004 & 0{,}854 $\pm$ 0{,}005 \\
+88 & zero & one-hot & Z-score & correlação & PCA 99\% & 71 & 0{,}909 $\pm$ 0{,}006 & 0{,}873 $\pm$ 0{,}005 & 0{,}856 $\pm$ 0{,}005 \\
+89 & zero & ordinal & Min-Max & árvores & PCA 95\% & 9 & 0{,}909 $\pm$ 0{,}006 & 0{,}870 $\pm$ 0{,}006 & 0{,}851 $\pm$ 0{,}007 \\
+90 & zero & one-hot & Z-score & todos & PCA 99\% & 70 & 0{,}909 $\pm$ 0{,}006 & 0{,}873 $\pm$ 0{,}005 & 0{,}856 $\pm$ 0{,}006 \\
+91 & mediana & one-hot & Min-Max & correlação & PCA 99\% & 42 & 0{,}909 $\pm$ 0{,}007 & 0{,}869 $\pm$ 0{,}007 & 0{,}851 $\pm$ 0{,}008 \\
+92 & mediana & ordinal & Min-Max & todos & PCA 90\% & 8 & 0{,}909 $\pm$ 0{,}006 & 0{,}871 $\pm$ 0{,}006 & 0{,}852 $\pm$ 0{,}006 \\
+93 & mediana & one-hot & Min-Max & todos & PCA 99\% & 42 & 0{,}909 $\pm$ 0{,}007 & 0{,}869 $\pm$ 0{,}007 & 0{,}851 $\pm$ 0{,}008 \\
+94 & mediana & ordinal & Min-Max & correlação & PCA 90\% & 8 & 0{,}909 $\pm$ 0{,}006 & 0{,}871 $\pm$ 0{,}006 & 0{,}852 $\pm$ 0{,}007 \\
+95 & mediana & ordinal & Z-score & IM 50\% & sem PCA & 34 & 0{,}909 $\pm$ 0{,}005 & 0{,}872 $\pm$ 0{,}006 & 0{,}854 $\pm$ 0{,}007 \\
+96 & zero & ordinal & Min-Max & árvores & sem PCA & 34 & 0{,}909 $\pm$ 0{,}006 & 0{,}868 $\pm$ 0{,}006 & 0{,}849 $\pm$ 0{,}007 \\
+97 & mediana & ordinal & Z-score & IM 50\% & PCA 99\% & 28 & 0{,}909 $\pm$ 0{,}006 & 0{,}872 $\pm$ 0{,}006 & 0{,}854 $\pm$ 0{,}007 \\
+98 & zero & one-hot & Min-Max & árvores & sem PCA & 58 & 0{,}909 $\pm$ 0{,}004 & 0{,}869 $\pm$ 0{,}005 & 0{,}850 $\pm$ 0{,}006 \\
+99 & zero & one-hot & Min-Max & árvores & PCA 99\% & 25 & 0{,}909 $\pm$ 0{,}005 & 0{,}870 $\pm$ 0{,}005 & 0{,}851 $\pm$ 0{,}006 \\
+100 & zero & one-hot & Z-score & IM 50\% & sem PCA & 57 & 0{,}909 $\pm$ 0{,}006 & 0{,}872 $\pm$ 0{,}006 & 0{,}854 $\pm$ 0{,}007 \\
+101 & mediana & one-hot & Min-Max & árvores & PCA 99\% & 22 & 0{,}909 $\pm$ 0{,}004 & 0{,}870 $\pm$ 0{,}006 & 0{,}852 $\pm$ 0{,}007 \\
+102 & zero & ordinal & Min-Max & correlação & PCA 90\% & 9 & 0{,}909 $\pm$ 0{,}006 & 0{,}870 $\pm$ 0{,}006 & 0{,}851 $\pm$ 0{,}007 \\
+103 & zero & ordinal & Min-Max & todos & PCA 90\% & 9 & 0{,}909 $\pm$ 0{,}006 & 0{,}870 $\pm$ 0{,}006 & 0{,}851 $\pm$ 0{,}007 \\
+104 & mediana & ordinal & Z-score & árvores & PCA 90\% & 22 & 0{,}909 $\pm$ 0{,}004 & 0{,}870 $\pm$ 0{,}004 & 0{,}852 $\pm$ 0{,}005 \\
+105 & zero & ordinal & Z-score & todos & PCA 99\% & 60 & 0{,}909 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}005 \\
+106 & zero & ordinal & Z-score & todos & sem PCA & 68 & 0{,}909 $\pm$ 0{,}005 & 0{,}872 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}005 \\
+107 & zero & ordinal & Z-score & árvores & PCA 90\% & 22 & 0{,}909 $\pm$ 0{,}003 & 0{,}872 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}005 \\
+108 & zero & ordinal & Z-score & correlação & PCA 99\% & 60 & 0{,}909 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}006 \\
+109 & zero & ordinal & Z-score & IM 50\% & sem PCA & 34 & 0{,}909 $\pm$ 0{,}009 & 0{,}873 $\pm$ 0{,}007 & 0{,}855 $\pm$ 0{,}008 \\
+110 & mediana & one-hot & Z-score & IM 50\% & sem PCA & 57 & 0{,}909 $\pm$ 0{,}006 & 0{,}871 $\pm$ 0{,}004 & 0{,}853 $\pm$ 0{,}005 \\
+111 & zero & ordinal & Z-score & correlação & sem PCA & 65 & 0{,}909 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}005 \\
+112 & zero & ordinal & Z-score & IM 50\% & PCA 99\% & 28 & 0{,}909 $\pm$ 0{,}008 & 0{,}872 $\pm$ 0{,}007 & 0{,}855 $\pm$ 0{,}008 \\
+113 & mediana & one-hot & Z-score & correlação & PCA 99\% & 71 & 0{,}908 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}004 & 0{,}854 $\pm$ 0{,}005 \\
+114 & mediana & ordinal & Z-score & IM 50\% & PCA 95\% & 25 & 0{,}908 $\pm$ 0{,}005 & 0{,}872 $\pm$ 0{,}004 & 0{,}854 $\pm$ 0{,}005 \\
+115 & mediana & ordinal & Min-Max & árvores & sem PCA & 34 & 0{,}908 $\pm$ 0{,}006 & 0{,}868 $\pm$ 0{,}007 & 0{,}849 $\pm$ 0{,}008 \\
+116 & mediana & one-hot & Z-score & todos & PCA 99\% & 70 & 0{,}908 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}005 & 0{,}853 $\pm$ 0{,}006 \\
+117 & mediana & one-hot & Min-Max & árvores & sem PCA & 58 & 0{,}908 $\pm$ 0{,}004 & 0{,}868 $\pm$ 0{,}005 & 0{,}849 $\pm$ 0{,}006 \\
+118 & zero & ordinal & Min-Max & correlação & sem PCA & 65 & 0{,}908 $\pm$ 0{,}006 & 0{,}868 $\pm$ 0{,}006 & 0{,}849 $\pm$ 0{,}007 \\
+119 & zero & ordinal & Min-Max & todos & sem PCA & 68 & 0{,}908 $\pm$ 0{,}006 & 0{,}868 $\pm$ 0{,}006 & 0{,}849 $\pm$ 0{,}007 \\
+120 & zero & one-hot & Min-Max & todos & PCA 95\% & 30 & 0{,}908 $\pm$ 0{,}007 & 0{,}868 $\pm$ 0{,}007 & 0{,}849 $\pm$ 0{,}008 \\
+121 & zero & one-hot & Min-Max & correlação & PCA 95\% & 30 & 0{,}908 $\pm$ 0{,}007 & 0{,}868 $\pm$ 0{,}007 & 0{,}849 $\pm$ 0{,}008 \\
+122 & zero & ordinal & Z-score & todos & PCA 95\% & 54 & 0{,}908 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}005 & 0{,}853 $\pm$ 0{,}006 \\
+123 & zero & ordinal & Min-Max & todos & PCA 95\% & 11 & 0{,}907 $\pm$ 0{,}006 & 0{,}867 $\pm$ 0{,}005 & 0{,}848 $\pm$ 0{,}006 \\
+124 & zero & ordinal & Z-score & correlação & PCA 90\% & 48 & 0{,}907 $\pm$ 0{,}004 & 0{,}870 $\pm$ 0{,}005 & 0{,}852 $\pm$ 0{,}005 \\
+125 & zero & ordinal & Z-score & correlação & PCA 95\% & 54 & 0{,}907 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}005 \\
+126 & mediana & one-hot & Z-score & árvores & PCA 95\% & 30 & 0{,}907 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}006 & 0{,}850 $\pm$ 0{,}007 \\
+127 & zero & ordinal & Z-score & todos & PCA 90\% & 48 & 0{,}907 $\pm$ 0{,}005 & 0{,}871 $\pm$ 0{,}004 & 0{,}853 $\pm$ 0{,}005 \\
+128 & zero & ordinal & Min-Max & correlação & PCA 95\% & 11 & 0{,}907 $\pm$ 0{,}006 & 0{,}867 $\pm$ 0{,}005 & 0{,}848 $\pm$ 0{,}006 \\
+129 & zero & one-hot & Z-score & IM 50\% & PCA 99\% & 40 & 0{,}907 $\pm$ 0{,}006 & 0{,}869 $\pm$ 0{,}006 & 0{,}851 $\pm$ 0{,}007 \\
+130 & mediana & ordinal & Min-Max & árvores & PCA 90\% & 6 & 0{,}907 $\pm$ 0{,}005 & 0{,}867 $\pm$ 0{,}006 & 0{,}848 $\pm$ 0{,}007 \\
+131 & mediana & one-hot & Z-score & IM 50\% & PCA 99\% & 39 & 0{,}907 $\pm$ 0{,}005 & 0{,}869 $\pm$ 0{,}005 & 0{,}851 $\pm$ 0{,}006 \\
+132 & mediana & ordinal & Z-score & IM 50\% & PCA 90\% & 22 & 0{,}907 $\pm$ 0{,}005 & 0{,}869 $\pm$ 0{,}005 & 0{,}851 $\pm$ 0{,}006 \\
+133 & zero & ordinal & Min-Max & árvores & PCA 99\% & 12 & 0{,}907 $\pm$ 0{,}007 & 0{,}866 $\pm$ 0{,}005 & 0{,}847 $\pm$ 0{,}006 \\
+134 & zero & one-hot & Z-score & árvores & PCA 95\% & 31 & 0{,}907 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}006 & 0{,}850 $\pm$ 0{,}007 \\
+135 & mediana & ordinal & Z-score & todos & PCA 99\% & 60 & 0{,}907 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}006 & 0{,}850 $\pm$ 0{,}007 \\
+136 & zero & ordinal & Min-Max & árvores & PCA 90\% & 7 & 0{,}907 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}006 & 0{,}847 $\pm$ 0{,}007 \\
+137 & zero & one-hot & Min-Max & todos & PCA 90\% & 24 & 0{,}907 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}007 & 0{,}847 $\pm$ 0{,}008 \\
+138 & zero & one-hot & Min-Max & correlação & PCA 90\% & 24 & 0{,}907 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}007 & 0{,}847 $\pm$ 0{,}008 \\
+139 & zero & ordinal & Z-score & IM 50\% & PCA 95\% & 25 & 0{,}907 $\pm$ 0{,}008 & 0{,}871 $\pm$ 0{,}007 & 0{,}853 $\pm$ 0{,}008 \\
+140 & mediana & ordinal & Z-score & correlação & PCA 99\% & 60 & 0{,}906 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}006 & 0{,}850 $\pm$ 0{,}007 \\
+141 & mediana & ordinal & Z-score & todos & sem PCA & 68 & 0{,}906 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}006 & 0{,}850 $\pm$ 0{,}007 \\
+142 & zero & ordinal & Min-Max & todos & PCA 99\% & 17 & 0{,}906 $\pm$ 0{,}007 & 0{,}867 $\pm$ 0{,}006 & 0{,}847 $\pm$ 0{,}007 \\
+143 & mediana & ordinal & Z-score & correlação & sem PCA & 65 & 0{,}906 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}006 & 0{,}850 $\pm$ 0{,}007 \\
+144 & zero & one-hot & Z-score & árvores & PCA 90\% & 27 & 0{,}906 $\pm$ 0{,}005 & 0{,}868 $\pm$ 0{,}007 & 0{,}850 $\pm$ 0{,}008 \\
+145 & mediana & ordinal & Min-Max & correlação & sem PCA & 65 & 0{,}906 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}007 & 0{,}846 $\pm$ 0{,}008 \\
+146 & mediana & ordinal & Min-Max & todos & sem PCA & 68 & 0{,}906 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}007 & 0{,}846 $\pm$ 0{,}008 \\
+147 & zero & one-hot & log + Z-score & IM 25\% & sem PCA & 29 & 0{,}906 $\pm$ 0{,}005 & 0{,}878 $\pm$ 0{,}004 & 0{,}858 $\pm$ 0{,}005 \\
+148 & zero & ordinal & Min-Max & correlação & PCA 99\% & 16 & 0{,}906 $\pm$ 0{,}007 & 0{,}866 $\pm$ 0{,}005 & 0{,}846 $\pm$ 0{,}006 \\
+149 & zero & one-hot & log + Z-score & IM 25\% & PCA 99\% & 22 & 0{,}906 $\pm$ 0{,}005 & 0{,}879 $\pm$ 0{,}004 & 0{,}858 $\pm$ 0{,}005 \\
+150 & mediana & ordinal & Min-Max & árvores & PCA 99\% & 11 & 0{,}906 $\pm$ 0{,}007 & 0{,}866 $\pm$ 0{,}005 & 0{,}847 $\pm$ 0{,}006 \\
+151 & zero & ordinal & Min-Max & IM 50\% & sem PCA & 34 & 0{,}906 $\pm$ 0{,}009 & 0{,}867 $\pm$ 0{,}008 & 0{,}847 $\pm$ 0{,}010 \\
+152 & mediana & one-hot & Z-score & árvores & PCA 90\% & 26 & 0{,}906 $\pm$ 0{,}004 & 0{,}866 $\pm$ 0{,}005 & 0{,}848 $\pm$ 0{,}006 \\
+153 & zero & ordinal & Min-Max & IM 50\% & PCA 95\% & 8 & 0{,}906 $\pm$ 0{,}012 & 0{,}871 $\pm$ 0{,}007 & 0{,}852 $\pm$ 0{,}008 \\
+154 & zero & ordinal & Z-score & IM 50\% & PCA 90\% & 22 & 0{,}905 $\pm$ 0{,}008 & 0{,}868 $\pm$ 0{,}008 & 0{,}850 $\pm$ 0{,}010 \\
+155 & mediana & ordinal & Min-Max & todos & PCA 95\% & 10 & 0{,}905 $\pm$ 0{,}007 & 0{,}866 $\pm$ 0{,}006 & 0{,}847 $\pm$ 0{,}007 \\
+156 & mediana & one-hot & Min-Max & todos & PCA 90\% & 23 & 0{,}905 $\pm$ 0{,}005 & 0{,}864 $\pm$ 0{,}006 & 0{,}845 $\pm$ 0{,}007 \\
+157 & mediana & ordinal & Min-Max & correlação & PCA 95\% & 10 & 0{,}905 $\pm$ 0{,}007 & 0{,}866 $\pm$ 0{,}006 & 0{,}847 $\pm$ 0{,}007 \\
+158 & mediana & one-hot & Min-Max & correlação & PCA 90\% & 23 & 0{,}905 $\pm$ 0{,}005 & 0{,}864 $\pm$ 0{,}006 & 0{,}845 $\pm$ 0{,}007 \\
+159 & zero & one-hot & Min-Max & árvores & PCA 95\% & 18 & 0{,}905 $\pm$ 0{,}006 & 0{,}865 $\pm$ 0{,}006 & 0{,}846 $\pm$ 0{,}007 \\
+160 & mediana & ordinal & Z-score & todos & PCA 95\% & 54 & 0{,}905 $\pm$ 0{,}005 & 0{,}867 $\pm$ 0{,}005 & 0{,}849 $\pm$ 0{,}005 \\
+161 & mediana & ordinal & Min-Max & IM 50\% & PCA 95\% & 7 & 0{,}905 $\pm$ 0{,}011 & 0{,}870 $\pm$ 0{,}007 & 0{,}851 $\pm$ 0{,}008 \\
+162 & mediana & ordinal & Z-score & todos & PCA 90\% & 48 & 0{,}905 $\pm$ 0{,}004 & 0{,}866 $\pm$ 0{,}005 & 0{,}849 $\pm$ 0{,}005 \\
+163 & mediana & ordinal & Z-score & correlação & PCA 90\% & 48 & 0{,}905 $\pm$ 0{,}004 & 0{,}867 $\pm$ 0{,}005 & 0{,}849 $\pm$ 0{,}006 \\
+164 & mediana & ordinal & Min-Max & IM 50\% & PCA 90\% & 6 & 0{,}905 $\pm$ 0{,}009 & 0{,}869 $\pm$ 0{,}007 & 0{,}850 $\pm$ 0{,}008 \\
+165 & mediana & ordinal & Z-score & correlação & PCA 95\% & 54 & 0{,}905 $\pm$ 0{,}004 & 0{,}867 $\pm$ 0{,}005 & 0{,}849 $\pm$ 0{,}005 \\
+166 & mediana & ordinal & Min-Max & correlação & PCA 99\% & 17 & 0{,}905 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}006 & 0{,}846 $\pm$ 0{,}008 \\
+167 & zero & one-hot & Z-score & correlação & PCA 95\% & 55 & 0{,}905 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}006 & 0{,}848 $\pm$ 0{,}007 \\
+168 & mediana & ordinal & Min-Max & todos & PCA 99\% & 17 & 0{,}905 $\pm$ 0{,}007 & 0{,}865 $\pm$ 0{,}006 & 0{,}846 $\pm$ 0{,}007 \\
+169 & zero & one-hot & Min-Max & árvores & PCA 90\% & 14 & 0{,}904 $\pm$ 0{,}006 & 0{,}864 $\pm$ 0{,}006 & 0{,}845 $\pm$ 0{,}007 \\
+170 & mediana & one-hot & Min-Max & árvores & PCA 95\% & 16 & 0{,}904 $\pm$ 0{,}005 & 0{,}864 $\pm$ 0{,}005 & 0{,}845 $\pm$ 0{,}006 \\
+171 & mediana & ordinal & Min-Max & IM 50\% & sem PCA & 34 & 0{,}904 $\pm$ 0{,}010 & 0{,}866 $\pm$ 0{,}009 & 0{,}847 $\pm$ 0{,}011 \\
+172 & zero & one-hot & Z-score & todos & PCA 95\% & 55 & 0{,}904 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}005 & 0{,}848 $\pm$ 0{,}006 \\
+173 & mediana & one-hot & log + Z-score & IM 25\% & PCA 99\% & 22 & 0{,}904 $\pm$ 0{,}004 & 0{,}877 $\pm$ 0{,}004 & 0{,}856 $\pm$ 0{,}005 \\
+174 & zero & one-hot & Z-score & correlação & PCA 90\% & 49 & 0{,}904 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}006 & 0{,}848 $\pm$ 0{,}007 \\
+175 & mediana & one-hot & Min-Max & árvores & PCA 90\% & 13 & 0{,}904 $\pm$ 0{,}005 & 0{,}863 $\pm$ 0{,}005 & 0{,}844 $\pm$ 0{,}006 \\
+176 & mediana & one-hot & log + Z-score & IM 25\% & sem PCA & 29 & 0{,}904 $\pm$ 0{,}004 & 0{,}877 $\pm$ 0{,}004 & 0{,}856 $\pm$ 0{,}005 \\
+177 & zero & ordinal & Min-Max & IM 50\% & PCA 90\% & 7 & 0{,}904 $\pm$ 0{,}009 & 0{,}868 $\pm$ 0{,}007 & 0{,}849 $\pm$ 0{,}008 \\
+178 & zero & one-hot & Min-Max & IM 50\% & PCA 95\% & 17 & 0{,}904 $\pm$ 0{,}007 & 0{,}867 $\pm$ 0{,}006 & 0{,}847 $\pm$ 0{,}007 \\
+179 & zero & one-hot & Z-score & todos & PCA 90\% & 48 & 0{,}904 $\pm$ 0{,}006 & 0{,}866 $\pm$ 0{,}005 & 0{,}848 $\pm$ 0{,}005 \\
+180 & zero & one-hot & Min-Max & IM 50\% & sem PCA & 57 & 0{,}904 $\pm$ 0{,}007 & 0{,}865 $\pm$ 0{,}009 & 0{,}845 $\pm$ 0{,}010 \\
+181 & zero & ordinal & Min-Max & IM 50\% & PCA 99\% & 12 & 0{,}904 $\pm$ 0{,}011 & 0{,}865 $\pm$ 0{,}007 & 0{,}846 $\pm$ 0{,}009 \\
+182 & mediana & one-hot & Z-score & correlação & PCA 95\% & 55 & 0{,}903 $\pm$ 0{,}006 & 0{,}864 $\pm$ 0{,}007 & 0{,}846 $\pm$ 0{,}007 \\
+183 & mediana & one-hot & Z-score & todos & PCA 95\% & 55 & 0{,}903 $\pm$ 0{,}006 & 0{,}864 $\pm$ 0{,}006 & 0{,}846 $\pm$ 0{,}007 \\
+184 & zero & one-hot & Z-score & IM 50\% & PCA 90\% & 27 & 0{,}903 $\pm$ 0{,}006 & 0{,}864 $\pm$ 0{,}007 & 0{,}846 $\pm$ 0{,}008 \\
+185 & zero & one-hot & Z-score & IM 50\% & PCA 95\% & 31 & 0{,}903 $\pm$ 0{,}006 & 0{,}865 $\pm$ 0{,}006 & 0{,}847 $\pm$ 0{,}007 \\
+186 & mediana & one-hot & Min-Max & IM 50\% & sem PCA & 57 & 0{,}903 $\pm$ 0{,}008 & 0{,}863 $\pm$ 0{,}008 & 0{,}843 $\pm$ 0{,}009 \\
+187 & zero & one-hot & Min-Max & IM 50\% & PCA 99\% & 23 & 0{,}903 $\pm$ 0{,}007 & 0{,}864 $\pm$ 0{,}008 & 0{,}844 $\pm$ 0{,}009 \\
+188 & mediana & one-hot & Min-Max & IM 50\% & PCA 95\% & 16 & 0{,}902 $\pm$ 0{,}007 & 0{,}867 $\pm$ 0{,}005 & 0{,}848 $\pm$ 0{,}006 \\
+189 & mediana & one-hot & Z-score & todos & PCA 90\% & 49 & 0{,}902 $\pm$ 0{,}006 & 0{,}862 $\pm$ 0{,}005 & 0{,}844 $\pm$ 0{,}006 \\
+190 & mediana & one-hot & Z-score & correlação & PCA 90\% & 49 & 0{,}902 $\pm$ 0{,}007 & 0{,}862 $\pm$ 0{,}006 & 0{,}844 $\pm$ 0{,}007 \\
+191 & mediana & ordinal & Min-Max & IM 50\% & PCA 99\% & 12 & 0{,}902 $\pm$ 0{,}012 & 0{,}864 $\pm$ 0{,}009 & 0{,}844 $\pm$ 0{,}011 \\
+192 & mediana & one-hot & Z-score & IM 50\% & PCA 95\% & 30 & 0{,}902 $\pm$ 0{,}007 & 0{,}863 $\pm$ 0{,}004 & 0{,}844 $\pm$ 0{,}005 \\
+193 & zero & one-hot & log + Z-score & IM 25\% & PCA 95\% & 14 & 0{,}902 $\pm$ 0{,}005 & 0{,}873 $\pm$ 0{,}004 & 0{,}852 $\pm$ 0{,}005 \\
+194 & mediana & one-hot & Min-Max & IM 50\% & PCA 99\% & 23 & 0{,}901 $\pm$ 0{,}008 & 0{,}863 $\pm$ 0{,}008 & 0{,}843 $\pm$ 0{,}009 \\
+195 & mediana & one-hot & Z-score & IM 50\% & PCA 90\% & 26 & 0{,}901 $\pm$ 0{,}007 & 0{,}861 $\pm$ 0{,}006 & 0{,}842 $\pm$ 0{,}007 \\
+196 & zero & one-hot & Min-Max & IM 50\% & PCA 90\% & 13 & 0{,}901 $\pm$ 0{,}006 & 0{,}862 $\pm$ 0{,}007 & 0{,}841 $\pm$ 0{,}008 \\
+197 & mediana & one-hot & Min-Max & IM 50\% & PCA 90\% & 13 & 0{,}900 $\pm$ 0{,}006 & 0{,}862 $\pm$ 0{,}006 & 0{,}843 $\pm$ 0{,}007 \\
+198 & mediana & one-hot & log + Z-score & IM 25\% & PCA 95\% & 14 & 0{,}899 $\pm$ 0{,}005 & 0{,}872 $\pm$ 0{,}005 & 0{,}850 $\pm$ 0{,}006 \\
+199 & zero & one-hot & log + Z-score & IM 25\% & PCA 90\% & 11 & 0{,}898 $\pm$ 0{,}006 & 0{,}870 $\pm$ 0{,}004 & 0{,}849 $\pm$ 0{,}006 \\
+200 & mediana & one-hot & log + Z-score & IM 25\% & PCA 90\% & 10 & 0{,}896 $\pm$ 0{,}005 & 0{,}869 $\pm$ 0{,}005 & 0{,}847 $\pm$ 0{,}006 \\
+201 & mediana & ordinal & log + Z-score & IM 25\% & sem PCA & 17 & 0{,}895 $\pm$ 0{,}004 & 0{,}867 $\pm$ 0{,}004 & 0{,}846 $\pm$ 0{,}005 \\
+202 & zero & ordinal & log + Z-score & IM 25\% & sem PCA & 17 & 0{,}895 $\pm$ 0{,}004 & 0{,}867 $\pm$ 0{,}004 & 0{,}846 $\pm$ 0{,}005 \\
+203 & zero & ordinal & log + Z-score & IM 25\% & PCA 99\% & 13 & 0{,}895 $\pm$ 0{,}004 & 0{,}866 $\pm$ 0{,}004 & 0{,}845 $\pm$ 0{,}005 \\
+204 & mediana & ordinal & log + Z-score & IM 25\% & PCA 99\% & 13 & 0{,}895 $\pm$ 0{,}004 & 0{,}866 $\pm$ 0{,}004 & 0{,}845 $\pm$ 0{,}005 \\
+205 & zero & ordinal & log + Z-score & IM 25\% & PCA 95\% & 10 & 0{,}894 $\pm$ 0{,}005 & 0{,}866 $\pm$ 0{,}005 & 0{,}844 $\pm$ 0{,}006 \\
+206 & mediana & ordinal & log + Z-score & IM 25\% & PCA 95\% & 10 & 0{,}894 $\pm$ 0{,}005 & 0{,}866 $\pm$ 0{,}005 & 0{,}844 $\pm$ 0{,}006 \\
+207 & mediana & ordinal & log + Z-score & IM 25\% & PCA 90\% & 8 & 0{,}889 $\pm$ 0{,}004 & 0{,}864 $\pm$ 0{,}003 & 0{,}842 $\pm$ 0{,}004 \\
+208 & zero & ordinal & log + Z-score & IM 25\% & PCA 90\% & 8 & 0{,}889 $\pm$ 0{,}004 & 0{,}864 $\pm$ 0{,}003 & 0{,}842 $\pm$ 0{,}004 \\
+209 & zero & one-hot & Z-score & IM 25\% & sem PCA & 29 & 0{,}888 $\pm$ 0{,}005 & 0{,}857 $\pm$ 0{,}005 & 0{,}837 $\pm$ 0{,}005 \\
+210 & zero & one-hot & Z-score & IM 25\% & PCA 99\% & 22 & 0{,}888 $\pm$ 0{,}006 & 0{,}857 $\pm$ 0{,}005 & 0{,}837 $\pm$ 0{,}005 \\
+211 & mediana & ordinal & Min-Max & IM 25\% & PCA 90\% & 3 & 0{,}887 $\pm$ 0{,}004 & 0{,}857 $\pm$ 0{,}003 & 0{,}836 $\pm$ 0{,}004 \\
+212 & zero & ordinal & Min-Max & IM 25\% & PCA 90\% & 3 & 0{,}887 $\pm$ 0{,}004 & 0{,}857 $\pm$ 0{,}003 & 0{,}836 $\pm$ 0{,}004 \\
+213 & mediana & one-hot & Z-score & IM 25\% & sem PCA & 29 & 0{,}887 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}004 & 0{,}833 $\pm$ 0{,}005 \\
+214 & mediana & one-hot & Z-score & IM 25\% & PCA 99\% & 22 & 0{,}886 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}005 & 0{,}834 $\pm$ 0{,}005 \\
+215 & zero & ordinal & Min-Max & IM 25\% & PCA 95\% & 4 & 0{,}886 $\pm$ 0{,}005 & 0{,}856 $\pm$ 0{,}003 & 0{,}835 $\pm$ 0{,}003 \\
+216 & mediana & ordinal & Min-Max & IM 25\% & PCA 95\% & 4 & 0{,}886 $\pm$ 0{,}005 & 0{,}856 $\pm$ 0{,}003 & 0{,}835 $\pm$ 0{,}003 \\
+217 & mediana & ordinal & Min-Max & IM 25\% & sem PCA & 17 & 0{,}885 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}003 & 0{,}834 $\pm$ 0{,}004 \\
+218 & zero & ordinal & Min-Max & IM 25\% & sem PCA & 17 & 0{,}885 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}003 & 0{,}834 $\pm$ 0{,}004 \\
+219 & mediana & ordinal & Min-Max & IM 25\% & PCA 99\% & 7 & 0{,}885 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}003 & 0{,}834 $\pm$ 0{,}004 \\
+220 & zero & ordinal & Min-Max & IM 25\% & PCA 99\% & 7 & 0{,}885 $\pm$ 0{,}005 & 0{,}854 $\pm$ 0{,}003 & 0{,}834 $\pm$ 0{,}004 \\
+221 & zero & one-hot & Z-score & IM 25\% & PCA 90\% & 15 & 0{,}884 $\pm$ 0{,}006 & 0{,}854 $\pm$ 0{,}005 & 0{,}834 $\pm$ 0{,}005 \\
+222 & zero & one-hot & Z-score & IM 25\% & PCA 95\% & 17 & 0{,}883 $\pm$ 0{,}006 & 0{,}853 $\pm$ 0{,}006 & 0{,}833 $\pm$ 0{,}006 \\
+223 & mediana & one-hot & Z-score & IM 25\% & PCA 95\% & 16 & 0{,}883 $\pm$ 0{,}006 & 0{,}852 $\pm$ 0{,}006 & 0{,}831 $\pm$ 0{,}006 \\
+224 & mediana & one-hot & Z-score & IM 25\% & PCA 90\% & 14 & 0{,}882 $\pm$ 0{,}006 & 0{,}852 $\pm$ 0{,}006 & 0{,}831 $\pm$ 0{,}006 \\
+225 & zero & ordinal & Z-score & IM 25\% & sem PCA & 17 & 0{,}882 $\pm$ 0{,}005 & 0{,}850 $\pm$ 0{,}005 & 0{,}830 $\pm$ 0{,}006 \\
+226 & mediana & ordinal & Z-score & IM 25\% & sem PCA & 17 & 0{,}882 $\pm$ 0{,}005 & 0{,}850 $\pm$ 0{,}005 & 0{,}830 $\pm$ 0{,}006 \\
+227 & zero & ordinal & Z-score & IM 25\% & PCA 95\% & 12 & 0{,}882 $\pm$ 0{,}006 & 0{,}851 $\pm$ 0{,}004 & 0{,}831 $\pm$ 0{,}005 \\
+228 & mediana & ordinal & Z-score & IM 25\% & PCA 95\% & 12 & 0{,}882 $\pm$ 0{,}006 & 0{,}851 $\pm$ 0{,}004 & 0{,}831 $\pm$ 0{,}005 \\
+229 & mediana & ordinal & Z-score & IM 25\% & PCA 99\% & 14 & 0{,}882 $\pm$ 0{,}005 & 0{,}851 $\pm$ 0{,}004 & 0{,}830 $\pm$ 0{,}005 \\
+230 & zero & ordinal & Z-score & IM 25\% & PCA 99\% & 14 & 0{,}882 $\pm$ 0{,}005 & 0{,}851 $\pm$ 0{,}004 & 0{,}830 $\pm$ 0{,}005 \\
+231 & zero & one-hot & Min-Max & IM 25\% & sem PCA & 29 & 0{,}881 $\pm$ 0{,}005 & 0{,}852 $\pm$ 0{,}004 & 0{,}830 $\pm$ 0{,}004 \\
+232 & zero & ordinal & Z-score & IM 25\% & PCA 90\% & 11 & 0{,}881 $\pm$ 0{,}005 & 0{,}850 $\pm$ 0{,}003 & 0{,}830 $\pm$ 0{,}004 \\
+233 & mediana & ordinal & Z-score & IM 25\% & PCA 90\% & 11 & 0{,}881 $\pm$ 0{,}005 & 0{,}850 $\pm$ 0{,}003 & 0{,}830 $\pm$ 0{,}004 \\
+234 & mediana & one-hot & Min-Max & IM 25\% & sem PCA & 29 & 0{,}881 $\pm$ 0{,}004 & 0{,}852 $\pm$ 0{,}003 & 0{,}831 $\pm$ 0{,}004 \\
+235 & zero & one-hot & Min-Max & IM 25\% & PCA 95\% & 6 & 0{,}873 $\pm$ 0{,}005 & 0{,}848 $\pm$ 0{,}004 & 0{,}824 $\pm$ 0{,}005 \\
+236 & mediana & one-hot & Min-Max & IM 25\% & PCA 95\% & 6 & 0{,}873 $\pm$ 0{,}006 & 0{,}849 $\pm$ 0{,}004 & 0{,}825 $\pm$ 0{,}005 \\
+237 & zero & one-hot & Min-Max & IM 25\% & PCA 90\% & 5 & 0{,}873 $\pm$ 0{,}005 & 0{,}850 $\pm$ 0{,}004 & 0{,}826 $\pm$ 0{,}005 \\
+238 & mediana & one-hot & Min-Max & IM 25\% & PCA 90\% & 5 & 0{,}872 $\pm$ 0{,}004 & 0{,}850 $\pm$ 0{,}003 & 0{,}826 $\pm$ 0{,}004 \\
+239 & zero & one-hot & Min-Max & IM 25\% & PCA 99\% & 9 & 0{,}869 $\pm$ 0{,}005 & 0{,}844 $\pm$ 0{,}005 & 0{,}820 $\pm$ 0{,}006 \\
+240 & mediana & one-hot & Min-Max & IM 25\% & PCA 99\% & 9 & 0{,}868 $\pm$ 0{,}006 & 0{,}845 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}007 \\
+241 & zero & one-hot & nenhuma & árvores & sem PCA & 58 & 0{,}851 $\pm$ 0{,}007 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+242 & zero & one-hot & nenhuma & correlação & sem PCA & 112 & 0{,}851 $\pm$ 0{,}006 & 0{,}828 $\pm$ 0{,}005 & 0{,}802 $\pm$ 0{,}006 \\
+243 & zero & ordinal & nenhuma & correlação & sem PCA & 65 & 0{,}851 $\pm$ 0{,}006 & 0{,}828 $\pm$ 0{,}005 & 0{,}802 $\pm$ 0{,}006 \\
+244 & zero & ordinal & nenhuma & árvores & sem PCA & 34 & 0{,}851 $\pm$ 0{,}007 & 0{,}831 $\pm$ 0{,}005 & 0{,}804 $\pm$ 0{,}005 \\
+245 & mediana & ordinal & nenhuma & IM 50\% & sem PCA & 34 & 0{,}851 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+246 & zero & one-hot & nenhuma & IM 50\% & sem PCA & 57 & 0{,}851 $\pm$ 0{,}005 & 0{,}830 $\pm$ 0{,}004 & 0{,}803 $\pm$ 0{,}005 \\
+247 & mediana & one-hot & nenhuma & correlação & sem PCA & 112 & 0{,}851 $\pm$ 0{,}006 & 0{,}828 $\pm$ 0{,}005 & 0{,}802 $\pm$ 0{,}006 \\
+248 & mediana & one-hot & nenhuma & IM 50\% & sem PCA & 57 & 0{,}851 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+249 & mediana & ordinal & nenhuma & correlação & sem PCA & 65 & 0{,}851 $\pm$ 0{,}006 & 0{,}828 $\pm$ 0{,}005 & 0{,}802 $\pm$ 0{,}006 \\
+250 & mediana & one-hot & nenhuma & árvores & sem PCA & 58 & 0{,}851 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}802 $\pm$ 0{,}005 \\
+251 & mediana & ordinal & nenhuma & árvores & sem PCA & 34 & 0{,}851 $\pm$ 0{,}007 & 0{,}831 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+252 & zero & one-hot & nenhuma & todos & sem PCA & 115 & 0{,}851 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+253 & zero & ordinal & nenhuma & todos & sem PCA & 68 & 0{,}851 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+254 & zero & ordinal & nenhuma & IM 50\% & sem PCA & 34 & 0{,}851 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+255 & mediana & one-hot & nenhuma & todos & sem PCA & 115 & 0{,}851 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+256 & mediana & ordinal & nenhuma & todos & sem PCA & 68 & 0{,}850 $\pm$ 0{,}006 & 0{,}830 $\pm$ 0{,}005 & 0{,}803 $\pm$ 0{,}006 \\
+257 & mediana & one-hot & nenhuma & IM 25\% & sem PCA & 29 & 0{,}850 $\pm$ 0{,}007 & 0{,}832 $\pm$ 0{,}004 & 0{,}804 $\pm$ 0{,}005 \\
+258 & zero & one-hot & nenhuma & IM 25\% & sem PCA & 29 & 0{,}850 $\pm$ 0{,}007 & 0{,}832 $\pm$ 0{,}005 & 0{,}805 $\pm$ 0{,}006 \\
+259 & zero & ordinal & nenhuma & correlação & PCA 99\% & 8 & 0{,}842 $\pm$ 0{,}005 & 0{,}820 $\pm$ 0{,}003 & 0{,}793 $\pm$ 0{,}004 \\
+260 & zero & one-hot & nenhuma & correlação & PCA 99\% & 8 & 0{,}842 $\pm$ 0{,}005 & 0{,}820 $\pm$ 0{,}003 & 0{,}793 $\pm$ 0{,}004 \\
+261 & mediana & ordinal & nenhuma & correlação & PCA 99\% & 8 & 0{,}842 $\pm$ 0{,}005 & 0{,}820 $\pm$ 0{,}003 & 0{,}793 $\pm$ 0{,}004 \\
+262 & mediana & one-hot & nenhuma & correlação & PCA 99\% & 8 & 0{,}842 $\pm$ 0{,}005 & 0{,}820 $\pm$ 0{,}003 & 0{,}793 $\pm$ 0{,}004 \\
+263 & zero & ordinal & nenhuma & IM 25\% & sem PCA & 17 & 0{,}842 $\pm$ 0{,}008 & 0{,}824 $\pm$ 0{,}004 & 0{,}796 $\pm$ 0{,}005 \\
+264 & mediana & ordinal & nenhuma & IM 25\% & sem PCA & 17 & 0{,}842 $\pm$ 0{,}008 & 0{,}824 $\pm$ 0{,}004 & 0{,}796 $\pm$ 0{,}005 \\
+265 & zero & one-hot & nenhuma & todos & PCA 99\% & 7 & 0{,}842 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}003 & 0{,}794 $\pm$ 0{,}004 \\
+266 & zero & ordinal & nenhuma & todos & PCA 99\% & 7 & 0{,}842 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}003 & 0{,}794 $\pm$ 0{,}005 \\
+267 & mediana & ordinal & nenhuma & todos & PCA 99\% & 7 & 0{,}842 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}003 & 0{,}794 $\pm$ 0{,}005 \\
+268 & mediana & one-hot & nenhuma & todos & PCA 99\% & 7 & 0{,}842 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}003 & 0{,}794 $\pm$ 0{,}004 \\
+269 & mediana & one-hot & nenhuma & árvores & PCA 99\% & 7 & 0{,}841 $\pm$ 0{,}007 & 0{,}822 $\pm$ 0{,}004 & 0{,}794 $\pm$ 0{,}005 \\
+270 & zero & ordinal & nenhuma & todos & PCA 95\% & 5 & 0{,}841 $\pm$ 0{,}007 & 0{,}824 $\pm$ 0{,}005 & 0{,}797 $\pm$ 0{,}007 \\
+271 & zero & one-hot & nenhuma & todos & PCA 95\% & 5 & 0{,}841 $\pm$ 0{,}007 & 0{,}824 $\pm$ 0{,}006 & 0{,}797 $\pm$ 0{,}007 \\
+272 & mediana & one-hot & nenhuma & todos & PCA 95\% & 5 & 0{,}841 $\pm$ 0{,}007 & 0{,}824 $\pm$ 0{,}005 & 0{,}796 $\pm$ 0{,}007 \\
+273 & mediana & ordinal & nenhuma & todos & PCA 95\% & 5 & 0{,}841 $\pm$ 0{,}007 & 0{,}824 $\pm$ 0{,}005 & 0{,}796 $\pm$ 0{,}006 \\
+274 & zero & one-hot & nenhuma & IM 25\% & PCA 99\% & 5 & 0{,}841 $\pm$ 0{,}008 & 0{,}822 $\pm$ 0{,}005 & 0{,}794 $\pm$ 0{,}006 \\
+275 & zero & one-hot & nenhuma & IM 50\% & PCA 99\% & 6 & 0{,}841 $\pm$ 0{,}008 & 0{,}821 $\pm$ 0{,}005 & 0{,}793 $\pm$ 0{,}006 \\
+276 & mediana & one-hot & nenhuma & árvores & PCA 95\% & 5 & 0{,}840 $\pm$ 0{,}007 & 0{,}824 $\pm$ 0{,}005 & 0{,}797 $\pm$ 0{,}006 \\
+277 & mediana & one-hot & nenhuma & IM 50\% & PCA 99\% & 6 & 0{,}840 $\pm$ 0{,}008 & 0{,}821 $\pm$ 0{,}005 & 0{,}794 $\pm$ 0{,}006 \\
+278 & mediana & one-hot & nenhuma & IM 25\% & PCA 99\% & 5 & 0{,}840 $\pm$ 0{,}008 & 0{,}821 $\pm$ 0{,}005 & 0{,}794 $\pm$ 0{,}006 \\
+279 & mediana & one-hot & nenhuma & correlação & PCA 95\% & 6 & 0{,}840 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}004 & 0{,}793 $\pm$ 0{,}005 \\
+280 & zero & ordinal & nenhuma & correlação & PCA 95\% & 6 & 0{,}840 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}004 & 0{,}793 $\pm$ 0{,}005 \\
+281 & zero & one-hot & nenhuma & correlação & PCA 95\% & 6 & 0{,}840 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}004 & 0{,}793 $\pm$ 0{,}005 \\
+282 & mediana & ordinal & nenhuma & correlação & PCA 95\% & 6 & 0{,}840 $\pm$ 0{,}006 & 0{,}821 $\pm$ 0{,}004 & 0{,}793 $\pm$ 0{,}004 \\
+283 & zero & ordinal & nenhuma & IM 50\% & PCA 99\% & 6 & 0{,}840 $\pm$ 0{,}007 & 0{,}819 $\pm$ 0{,}004 & 0{,}792 $\pm$ 0{,}005 \\
+284 & zero & one-hot & nenhuma & árvores & PCA 99\% & 6 & 0{,}840 $\pm$ 0{,}007 & 0{,}819 $\pm$ 0{,}004 & 0{,}792 $\pm$ 0{,}005 \\
+285 & mediana & ordinal & nenhuma & IM 50\% & PCA 99\% & 6 & 0{,}839 $\pm$ 0{,}007 & 0{,}819 $\pm$ 0{,}004 & 0{,}792 $\pm$ 0{,}005 \\
+286 & zero & ordinal & nenhuma & árvores & PCA 99\% & 5 & 0{,}839 $\pm$ 0{,}007 & 0{,}819 $\pm$ 0{,}004 & 0{,}791 $\pm$ 0{,}005 \\
+287 & mediana & ordinal & nenhuma & árvores & PCA 99\% & 5 & 0{,}839 $\pm$ 0{,}007 & 0{,}819 $\pm$ 0{,}004 & 0{,}791 $\pm$ 0{,}005 \\
+288 & zero & one-hot & nenhuma & IM 50\% & PCA 95\% & 4 & 0{,}839 $\pm$ 0{,}007 & 0{,}822 $\pm$ 0{,}004 & 0{,}795 $\pm$ 0{,}005 \\
+289 & mediana & one-hot & nenhuma & IM 50\% & PCA 95\% & 4 & 0{,}838 $\pm$ 0{,}007 & 0{,}822 $\pm$ 0{,}004 & 0{,}795 $\pm$ 0{,}005 \\
+290 & mediana & ordinal & nenhuma & IM 50\% & PCA 95\% & 4 & 0{,}838 $\pm$ 0{,}006 & 0{,}824 $\pm$ 0{,}004 & 0{,}796 $\pm$ 0{,}005 \\
+291 & zero & ordinal & nenhuma & IM 50\% & PCA 95\% & 4 & 0{,}838 $\pm$ 0{,}005 & 0{,}823 $\pm$ 0{,}004 & 0{,}795 $\pm$ 0{,}005 \\
+292 & zero & one-hot & nenhuma & árvores & PCA 95\% & 4 & 0{,}838 $\pm$ 0{,}007 & 0{,}823 $\pm$ 0{,}004 & 0{,}795 $\pm$ 0{,}005 \\
+293 & zero & ordinal & nenhuma & árvores & PCA 95\% & 3 & 0{,}838 $\pm$ 0{,}007 & 0{,}824 $\pm$ 0{,}004 & 0{,}796 $\pm$ 0{,}005 \\
+294 & zero & one-hot & nenhuma & IM 25\% & PCA 95\% & 3 & 0{,}838 $\pm$ 0{,}007 & 0{,}823 $\pm$ 0{,}004 & 0{,}795 $\pm$ 0{,}005 \\
+295 & mediana & ordinal & nenhuma & árvores & PCA 95\% & 3 & 0{,}837 $\pm$ 0{,}007 & 0{,}824 $\pm$ 0{,}004 & 0{,}796 $\pm$ 0{,}005 \\
+296 & mediana & one-hot & nenhuma & IM 25\% & PCA 95\% & 3 & 0{,}837 $\pm$ 0{,}007 & 0{,}823 $\pm$ 0{,}004 & 0{,}795 $\pm$ 0{,}006 \\
+297 & zero & one-hot & nenhuma & correlação & PCA 90\% & 4 & 0{,}834 $\pm$ 0{,}005 & 0{,}818 $\pm$ 0{,}005 & 0{,}789 $\pm$ 0{,}006 \\
+298 & zero & ordinal & nenhuma & correlação & PCA 90\% & 4 & 0{,}834 $\pm$ 0{,}005 & 0{,}817 $\pm$ 0{,}005 & 0{,}789 $\pm$ 0{,}006 \\
+299 & mediana & ordinal & nenhuma & correlação & PCA 90\% & 4 & 0{,}834 $\pm$ 0{,}005 & 0{,}817 $\pm$ 0{,}005 & 0{,}789 $\pm$ 0{,}006 \\
+300 & mediana & one-hot & nenhuma & correlação & PCA 90\% & 4 & 0{,}834 $\pm$ 0{,}005 & 0{,}817 $\pm$ 0{,}005 & 0{,}789 $\pm$ 0{,}006 \\
+301 & mediana & ordinal & nenhuma & IM 25\% & PCA 99\% & 4 & 0{,}832 $\pm$ 0{,}007 & 0{,}809 $\pm$ 0{,}004 & 0{,}780 $\pm$ 0{,}005 \\
+302 & zero & ordinal & nenhuma & IM 25\% & PCA 99\% & 4 & 0{,}832 $\pm$ 0{,}007 & 0{,}809 $\pm$ 0{,}004 & 0{,}780 $\pm$ 0{,}005 \\
+303 & zero & ordinal & nenhuma & todos & PCA 90\% & 3 & 0{,}832 $\pm$ 0{,}004 & 0{,}818 $\pm$ 0{,}003 & 0{,}788 $\pm$ 0{,}004 \\
+304 & zero & one-hot & nenhuma & todos & PCA 90\% & 3 & 0{,}832 $\pm$ 0{,}004 & 0{,}818 $\pm$ 0{,}003 & 0{,}788 $\pm$ 0{,}004 \\
+305 & mediana & one-hot & nenhuma & todos & PCA 90\% & 3 & 0{,}832 $\pm$ 0{,}004 & 0{,}818 $\pm$ 0{,}003 & 0{,}788 $\pm$ 0{,}004 \\
+306 & mediana & ordinal & nenhuma & todos & PCA 90\% & 3 & 0{,}832 $\pm$ 0{,}004 & 0{,}818 $\pm$ 0{,}003 & 0{,}788 $\pm$ 0{,}004 \\
+307 & mediana & one-hot & nenhuma & árvores & PCA 90\% & 3 & 0{,}829 $\pm$ 0{,}008 & 0{,}815 $\pm$ 0{,}008 & 0{,}785 $\pm$ 0{,}009 \\
+308 & zero & one-hot & nenhuma & árvores & PCA 90\% & 3 & 0{,}829 $\pm$ 0{,}008 & 0{,}816 $\pm$ 0{,}008 & 0{,}785 $\pm$ 0{,}009 \\
+309 & zero & one-hot & nenhuma & IM 50\% & PCA 90\% & 3 & 0{,}828 $\pm$ 0{,}009 & 0{,}814 $\pm$ 0{,}008 & 0{,}784 $\pm$ 0{,}010 \\
+310 & mediana & one-hot & nenhuma & IM 50\% & PCA 90\% & 3 & 0{,}828 $\pm$ 0{,}009 & 0{,}814 $\pm$ 0{,}008 & 0{,}784 $\pm$ 0{,}009 \\
+311 & mediana & ordinal & nenhuma & IM 50\% & PCA 90\% & 3 & 0{,}826 $\pm$ 0{,}008 & 0{,}811 $\pm$ 0{,}010 & 0{,}781 $\pm$ 0{,}011 \\
+312 & zero & ordinal & nenhuma & IM 50\% & PCA 90\% & 2 & 0{,}825 $\pm$ 0{,}008 & 0{,}809 $\pm$ 0{,}008 & 0{,}779 $\pm$ 0{,}009 \\
+313 & zero & ordinal & nenhuma & árvores & PCA 90\% & 2 & 0{,}822 $\pm$ 0{,}008 & 0{,}806 $\pm$ 0{,}007 & 0{,}775 $\pm$ 0{,}009 \\
+314 & mediana & ordinal & nenhuma & árvores & PCA 90\% & 2 & 0{,}821 $\pm$ 0{,}008 & 0{,}806 $\pm$ 0{,}007 & 0{,}775 $\pm$ 0{,}009 \\
+315 & mediana & one-hot & nenhuma & IM 25\% & PCA 90\% & 2 & 0{,}820 $\pm$ 0{,}008 & 0{,}804 $\pm$ 0{,}006 & 0{,}774 $\pm$ 0{,}007 \\
+316 & zero & one-hot & nenhuma & IM 25\% & PCA 90\% & 2 & 0{,}820 $\pm$ 0{,}008 & 0{,}804 $\pm$ 0{,}006 & 0{,}774 $\pm$ 0{,}008 \\
+317 & zero & ordinal & nenhuma & IM 25\% & PCA 95\% & 2 & 0{,}816 $\pm$ 0{,}006 & 0{,}792 $\pm$ 0{,}005 & 0{,}762 $\pm$ 0{,}006 \\
+318 & mediana & ordinal & nenhuma & IM 25\% & PCA 95\% & 2 & 0{,}816 $\pm$ 0{,}006 & 0{,}792 $\pm$ 0{,}005 & 0{,}762 $\pm$ 0{,}006 \\
+319 & mediana & ordinal & nenhuma & IM 25\% & PCA 90\% & 2 & 0{,}813 $\pm$ 0{,}008 & 0{,}790 $\pm$ 0{,}006 & 0{,}760 $\pm$ 0{,}007 \\
+320 & zero & ordinal & nenhuma & IM 25\% & PCA 90\% & 2 & 0{,}813 $\pm$ 0{,}008 & 0{,}790 $\pm$ 0{,}006 & 0{,}760 $\pm$ 0{,}007 \\
+\end{longtable}

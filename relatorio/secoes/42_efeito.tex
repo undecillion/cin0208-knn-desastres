@@ -1,0 +1,35 @@
+% Seção 4.2. Números: \val{} de gerado/numeros.tex; afirmações conferidas em gerado/premissas.txt.
+
+\subsection{Efeito do pré-processamento}\label{sec:efeito}
+
+Medimos o efeito de cada etapa de duas formas. A primeira é a média marginal: a AUC média de todas as configurações que usam um nível, quaisquer que sejam as outras etapas (Figura~\ref{fig:fatores}). A segunda é a comparação pareada (Tabela~\ref{tab:efeitos}): para dois níveis de uma etapa, comparamos as configurações que diferem \emph{só} nela e contamos em quantos desses pares um nível vence o outro. Como os \emph{folds} são os mesmos, a comparação pareada isola a etapa. Pela amplitude das médias marginais, a ordem de importância é \val{fator.ordem.1}, \val{fator.ordem.2}, \val{fator.ordem.3}, \val{fator.ordem.4} e \val{fator.ordem.5}. A Figura~\ref{fig:todas} mostra as \val{exp.n.config} médias num mapa de calor, e o Apêndice~\ref{ap:todas} as lista.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{f_res_fatores.pdf}
+\caption{AUC média das configurações por nível de cada etapa. Cada ponto é uma configuração; o losango marca a média marginal do nível, e a caixa, a mediana e os quartis.}\label{fig:fatores}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{f_res_todas.pdf}
+\caption{AUC média das \val{exp.n.config} configurações. Linhas: imputação, codificação e escala; colunas: seleção e PCA. As faixas claras são as configurações sem escala e as colunas de IM 25\% com PCA.}\label{fig:todas}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\small
+\caption{Comparações pareadas: diferença média de AUC entre configurações que só diferem na etapa indicada, e em quantos pares o primeiro nível vence. Empate é a mesma AUC média nos dez \emph{folds}.}\label{tab:efeitos}
+\input{gerado/t_res_efeitos}
+\end{table}
+
+\paragraph{Escala: o fator decisivo.} A AUC média é \val{fator.escala.nenhuma.media} sem escala, \val{fator.escala.minmax.media} com Min-Max, \val{fator.escala.zscore.media} com Z-score e \val{fator.escala.logzscore.media} com $\ln(1+x)$ seguido de Z-score. Qualquer escala vence a ausência de escala em \val{efeito.escala.zscore.vs.nenhuma.vence} dos \val{efeito.escala.zscore.vs.nenhuma.n} pares, com ganho médio de \val{efeito.escala.zscore.vs.nenhuma.dif} (Z-score). O logaritmo acrescenta \val{efeito.escala.logzscore.vs.zscore.dif} ao Z-score e vence em \val{efeito.escala.logzscore.vs.zscore.vence} dos pares. Min-Max e Z-score quase empatam: o Z-score vence em \val{efeito.escala.zscore.vs.minmax.vence} dos pares, por \val{efeito.escala.zscore.vs.minmax.dif} em média. A Seção~\ref{sec:analise} explica por que o logaritmo ajuda.
+
+\paragraph{Seleção de atributos.} A seleção pela metade mais importante em árvores é a única que melhora, em média, o uso de todos os atributos. O ganho é pequeno (\val{efeito.selecao.arvores.vs.todos.dif}, com vitória em \val{efeito.selecao.arvores.vs.todos.vence} dos pares), mas com metade das colunas (\val{sel.arvores.ordinal.n} de \val{sel.todos.ordinal.n} na codificação ordinal). Os 50\% de maior informação mútua ficam um pouco abaixo de todos os atributos (\val{efeito.selecao.mi50.vs.todos.dif}), e as árvores vencem a informação mútua em \val{efeito.selecao.arvores.vs.mi50.vence} dos pares com o mesmo número de colunas. A diferença é coerente com a Seção~\ref{sec:prep}: a informação mútua pontua cada atributo isoladamente, e as árvores enxergam combinações, como ``tipologia e prejuízo''. Cortar para 25\% é demais: a AUC muda \val{efeito.selecao.mi25.vs.todos.dif} em média, e a IM 25\% vence em \val{efeito.selecao.mi25.vs.todos.vence} dos pares. O filtro de correlação quase não age (mantém \val{sel.correlacao.ordinal.n} de \val{sel.todos.ordinal.n} colunas; \val{sel.correlacao.ordinal.n.log} com o logaritmo) e não muda a AUC. Com caudas pesadas, a correlação de Pearson entre totais e partes costuma ficar abaixo de 0,9 mesmo quando a de Spearman é alta: na base, \val{eda.corr.spearman.n} pares passam de 0,9 na de Spearman, e só \val{eda.corr.pearson.n} na de Pearson (Seção~\ref{sec:base}). Com o logaritmo, são \val{eda.corr.log.n} pares de Pearson.
+
+\paragraph{PCA.} Em média, a PCA tira AUC: \val{efeito.pca.pca90.vs.nenhum.dif} com 90\% da variância, \val{efeito.pca.pca95.vs.nenhum.dif} com 95\% e \val{efeito.pca.pca99.vs.nenhum.dif} com 99\%. Isso confirma a previsão da Seção~\ref{sec:prep}: a PCA com 99\% quase não descarta direções e se comporta como uma rotação, que não muda distâncias. O efeito, porém, depende da escala. Sem escala, a PCA de 90\% guarda \val{pcadim.nenhuma.pca90} componentes (mediana) e produz as piores configurações da grade. Com $\ln(1+x)$ e Z-score, guarda \val{pcadim.logzscore.pca90} e perde pouco. Na melhor configuração, a PCA de 95\% fica à frente da versão sem PCA por menos que o ruído entre \emph{folds}.
+
+\paragraph{Valores ausentes e codificação.} São as etapas de menor efeito.
+\begin{itemize}
+\item \textbf{Ausentes.} A imputação pela mediana muda a AUC em \val{efeito.ausentes.mediana.vs.zero.dif}, em média, e vence só em \val{efeito.ausentes.mediana.vs.zero.vence} dos pares (em \val{efeito.ausentes.mediana.vs.zero.empates}, empata). A leitura do campo vazio como ``nenhum'' é um pouco melhor. A mediana atribui a faixa típica de quem informou dano ambiental aos registros sem a informação, que são de \val{eda.na.da.min} a \val{eda.na.da.max} da base, conforme o campo, como se todos o tivessem sofrido.
+\item \textbf{Codificação.} A codificação ordinal e a \emph{one-hot} empatam: diferença média de \val{efeito.codificacao.ordinal.vs.onehot.dif}, com vitória em \val{efeito.codificacao.ordinal.vs.onehot.vence} dos pares. A ordem falsa dos códigos (Seção~\ref{sec:prep}) custaria precisão. A \emph{one-hot}, em troca, multiplica as colunas (\val{dados.n.onehot} contra \val{dados.n.ordinal}), e as \val{dados.n.dummies} colunas binárias somam na distância diferenças de 0 ou 1 entre categorias. Na nossa base, os dois efeitos se compensam. Parte da informação geográfica também chega por outros caminhos: a tipologia, o porte do município e a distribuição dos danos variam com a região.
+\end{itemize}

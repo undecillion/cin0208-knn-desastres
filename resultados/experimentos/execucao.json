@@ -1,0 +1,20 @@
+{
+  "duracao_s": 822.1936588999997,
+  "jobs": 8,
+  "n_config": 320,
+  "n_folds": 10,
+  "semente": 42,
+  "ambiente": {
+    "python": "3.14.9",
+    "plataforma": "Windows-10-10.0.19045-SP0",
+    "processador": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "pyarrow": "26.0.1"
+  }
+}
